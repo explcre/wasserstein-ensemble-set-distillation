@@ -6,7 +6,7 @@ Distillation*. Everything the paper's results depend on is in this repository; n
 the inputs named in `docs/DATA.md` and the upstream checkouts `setup_third_party.sh` fetches. All paths are
 relative to the repository root, so it can be cloned anywhere. This is the camera-ready release: it adds to the submitted code
 the leak-free offset calibration of Eq. (19), the numerical and Lean checks of the proofs, and the code and outputs
-behind every result added in revision (`rebuttal/`; section *Camera-ready additions* below).
+behind every result added after submission (`rebuttal/`; section *Camera-ready additions* below).
 
 Two experimental beds, one library:
 
@@ -15,6 +15,8 @@ Two experimental beds, one library:
   both the method claim and the objective-axis test.
 * **image** — CIFAR-100 (ResNet32×4 → ResNet8×4) through the official `mdistiller` trainer. This bed carries the
   method claim only, as a cross-domain control, plus the ensemble-distillation and weight-space arms.
+
+The paper's appendix, with the proofs and the full experimental detail, is included as `docs/appendix.pdf`.
 
 Nothing here re-implements a metric. Every score is produced by the teacher authors' released evaluator
 (`cell-eval` v0.6.8) or, on the image bed, by the upstream trainer's own evaluation loop.
