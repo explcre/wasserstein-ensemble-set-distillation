@@ -1,13 +1,24 @@
 #!/bin/bash
 #SBATCH --job-name=scd_state-capacity
-#SBATCH --partition=$SLURM_ACCOUNT.p
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=72:00:00
 #SBATCH --array=0-1%2
-#SBATCH --output=$SCD_REPO/logs/state_capacity_%a_%A.log
+#SBATCH --output=logs/state_capacity_%A_%a.log
 set -euo pipefail
+mkdir -p logs
+
+# SUBMIT WITH:  bash runners/slurm_submit.sh runners/lab_slurm/slurm_state_capacity_solid.sh
+# Nothing cluster-specific is set in the #SBATCH lines above: Slurm does not expand shell variables there, so a
+# `--partition` directive naming one is submitted as that literal text and is silently wrong rather than
+# rejected. The queue, account and QoS come from config.env and reach sbatch through the input variables
+# sbatch(1) documents -- SBATCH_PARTITION / SBATCH_ACCOUNT / SBATCH_QOS (README.md, "Running the SLURM
+# scripts"). Plain `sbatch` works too if you export those yourself and `mkdir -p logs` first: Slurm opens
+# the --output file before this script's first line runs.
+# RECORD, NOT AN ENTRY POINT: the body below sources runners/lab_slurm/preflight.sh, which sources
+# c2s_distill/protocol.sh -- a file of the earlier campaign that is not part of this release -- so the job
+# stops at that line. The flat runners in runners/ reproduce the same arms (README.md's claim table).
 
 # =============================================================================================================
 # THE CAPACITY / ARCHITECTURE SWEEP -- AND IT HAS NEVER BEEN RUN UNDER A TRUSTWORTHY PROTOCOL.
@@ -45,7 +56,7 @@ set -euo pipefail
 #   contrast SHRINKS                           => bigger students overfit the teacher's noise. Report it.
 # =============================================================================================================
 
-source $SCD_REPO/preflight.sh
+source "$SCD_REPO/runners/lab_slurm/preflight.sh"
 
 SIM=$(need_file "$SSD/scdistill_m1b/C32_simulated.h5ad" "teacher sim h5ad")
 

@@ -9,9 +9,10 @@
 # KD.TEMPERATURE 4 / CE_WEIGHT 0.1 / KD_WEIGHT 0.9 are mdistiller's CFG defaults and are left untouched.
 # This file is run with THEIR tools/train.py, not our shim.
 #
-# LOG.* are environment settings, not protocol. PREFIX is the node-a-native SSD mount (jobs are pinned to
-# node-a with --nodelist=node-a); WANDB ON by default (§6gz-wandb-default) -- the compute nodes DO reach
-# api.wandb.ai (verified 2026-07-23) and the wrapper falls back to offline if they ever stop.
+# LOG.* are environment settings, not protocol. PREFIX is a path under the data root, so set SCD_DATA in
+# config.env to a filesystem the job can read quickly rather than pinning the job to one machine; WANDB ON by
+# default (§6gz-wandb-default) -- the campaign's compute nodes reached api.wandb.ai (verified 2026-07-23) and
+# the wrapper falls back to offline when they cannot.
 EXPERIMENT:
   NAME: ""
   TAG: "kd,res56,res20"

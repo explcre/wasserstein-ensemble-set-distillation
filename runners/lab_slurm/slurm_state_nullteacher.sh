@@ -1,13 +1,24 @@
 #!/bin/bash
 #SBATCH --job-name=scd_state-nullteacher
-#SBATCH --partition=$SLURM_ACCOUNT.p
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=48:00:00
 #SBATCH --array=0-1
-#SBATCH --output=$SCD_REPO/logs/state_null_%a_%A.log
+#SBATCH --output=logs/state_null_%A_%a.log
 set -euo pipefail
+mkdir -p logs
+
+# SUBMIT WITH:  bash runners/slurm_submit.sh runners/lab_slurm/slurm_state_nullteacher.sh
+# Nothing cluster-specific is set in the #SBATCH lines above: Slurm does not expand shell variables there, so a
+# `--partition` directive naming one is submitted as that literal text and is silently wrong rather than
+# rejected. The queue, account and QoS come from config.env and reach sbatch through the input variables
+# sbatch(1) documents -- SBATCH_PARTITION / SBATCH_ACCOUNT / SBATCH_QOS (README.md, "Running the SLURM
+# scripts"). Plain `sbatch` works too if you export those yourself and `mkdir -p logs` first: Slurm opens
+# the --output file before this script's first line runs.
+# RECORD, NOT AN ENTRY POINT: the body below sources runners/lab_slurm/preflight.sh, which sources
+# c2s_distill/protocol.sh -- a file of the earlier campaign that is not part of this release -- so the job
+# stops at that line. The flat runners in runners/ reproduce the same arms (README.md's claim table).
 
 # =============================================================================================================
 # THE CONTROL THAT DECIDES WHETHER §6cd IS A CLAIM OR A RETRACTION.
@@ -45,10 +56,11 @@ set -euo pipefail
 #    ablation. If it moves, the run is corrupt: that was bug #1 in the §6ce audit.)
 # =============================================================================================================
 
-# The node-a SSD is mounted at a different path per node (native on node-a, sshfs on node-b/node-c).
+# Set the data and checkpoint roots in config.env (SCD_DATA, and SCD_DATA_ALT when the same root is mounted
+# at a different absolute path on different nodes) -- this job is not pinned to any machine.
 # Shared preflight: resolves $SSD/$PY for THIS node and gives need_file/no_clobber, which fail in
 # SECONDS naming the offending path. See labkit.py / preflight.sh -- this bug class killed 5 jobs.
-source $SCD_REPO/preflight.sh
+source "$SCD_REPO/runners/lab_slurm/preflight.sh"
 
 REPO=$SCD_REPO
 SIM=$SSD/scdistill_m1b/C32_simulated.h5ad

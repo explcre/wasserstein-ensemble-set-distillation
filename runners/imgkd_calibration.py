@@ -68,6 +68,7 @@ rows["across-run weight soup"]      = metrics(*probs_of(mean_states(states)))
 print(f"{'arm':<28}{'top-1':>8}{'NLL':>8}{'Brier':>8}{'ECE':>8}")
 for k, v in rows.items():
     print(f"{k:<28}{v['top1']:>8.2f}{v['nll']:>8.4f}{v['brier']:>8.4f}{v['ece']:>8.4f}")
-out = f"{REPO}/paper/figures/data/imgkd_calibration.json"
+# Written where verify_D_supplement.py reads it: $SCD_PAPER if set, else the release root.
+out = f"{os.environ.get('SCD_PAPER') or REPO}/figures/data/imgkd_calibration.json"
 json.dump({"root": ROOT, "ece_bins": 15, "rows": rows}, open(out, "w"), indent=2)
 print("wrote", out); print("IMGKD_CALIB_DONE")

@@ -30,7 +30,8 @@ import numpy as np
 
 REPO = os.environ.get("SCD_REPO", ".")
 RUNS = os.environ.get("SCD_RUNS", "runs")
-PAPER = os.environ.get("SCD_PAPER", REPO)   # manuscript sources; the release ships only what the checks read
+PAPER = os.environ.get("SCD_PAPER") or REPO  # manuscript sources; the release ships only what the checks read
+                                             # (`or`, not a .get default: config.env exports an empty SCD_PAPER)
 DATA = os.path.join(PAPER, "figures", "data")   # -> release/figures/data (shipped)
 
 VERBOSE = "-v" in sys.argv or "--verbose" in sys.argv

@@ -2,14 +2,14 @@
 # =============================================================================================================
 # preflight.sh -- SOURCE THIS AT THE TOP OF EVERY SLURM SCRIPT.
 #
-#   source $SCD_REPO/preflight.sh
+#   source $SCD_REPO/runners/lab_slurm/preflight.sh
 #   need_file "$SIM" "teacher sim"
 #
 # It exists because the same failures kept recurring across 44 independent SLURM scripts that shared NOTHING:
 #
-#   * PATH TRANSLATION (5 jobs died on this). The node-a SSD is native at $SCD_DATA/<user> on node-a and
-#     sshfs-mounted at $SCD_DATA/<user> on node-b/node-c. A path baked for one node is WRONG on
-#     the others and fails at first read -- 40 minutes in, after the GPU is already burnt.
+#   * PATH TRANSLATION (5 jobs died on this). The data root was native on one node and network-mounted at a
+#     DIFFERENT absolute path on the others ($SCD_DATA vs the entries of $SCD_DATA_ALT). A path baked for one
+#     node is WRONG on the others and fails at first read -- 40 minutes in, after the GPU is already burnt.
 #   * NO PREFLIGHT. Jobs discovered a missing file, a wrong env, or an unwritable output only after allocation.
 #   * GPU MISCOUNTING. `squeue | wc -l` counts JOBS, not GPUs; one job held 4. We over-committed a node while
 #     believing we were under the cap.
@@ -20,21 +20,24 @@
 set -euo pipefail
 
 # ---- the SSD, wherever it is on this node --------------------------------------------------------------
-# OFF-CLUSTER OVERRIDE (fresh box, e.g. 8xB200 with local NVMe): export SSD_BASE=<your data root> and it is used
-# verbatim, skipping the node-a-mount probe. This is the single knob that makes all 44 slurm_*.sh usable off the
-# original cluster (they all source this file). On the cluster leave SSD_BASE unset -> the node-a probe runs as before.
+# OVERRIDE (a single machine, e.g. one with local NVMe): export SSD_BASE=<your data root> and it is used
+# verbatim, skipping the probe. This is the single knob that made all 44 of the campaign's slurm_*.sh usable off
+# its original cluster (they all source this file). Otherwise the probe walks $SCD_DATA and then each colon-
+# separated entry of $SCD_DATA_ALT (config.env), which is where a data root that is mounted at a different
+# absolute path on different nodes is declared.
 SSD=""
+_alts="${SCD_DATA_ALT:-}"; _alts="${_alts//:/ }"
 if [ -n "${SSD_BASE:-}" ]; then
   SSD="$SSD_BASE"
   [ -d "$SSD" ] || { echo "FATAL[preflight]: SSD_BASE='$SSD' is not a directory." >&2; exit 1; }
 else
-  for _cand in $SCD_DATA $SCD_DATA; do
+  for _cand in $SCD_DATA $_alts; do
     [ -d "$_cand/envs/tx1/bin" ] || [ -d "$_cand/arc_data" ] && { SSD="$_cand"; break; }
   done
   if [ -z "$SSD" ]; then
-    echo "FATAL[preflight]: node-a SSD not reachable from $(hostname -s)." >&2
-    echo "   tried $SCD_DATA and $SCD_DATA" >&2
-    echo "   off-cluster: export SSD_BASE=<your data root> (e.g. a local NVMe path) to override." >&2
+    echo "FATAL[preflight]: the data root is not reachable from $(hostname -s)." >&2
+    echo "   tried $SCD_DATA${_alts:+ and $_alts}" >&2
+    echo "   set SCD_DATA (and SCD_DATA_ALT) in config.env, or export SSD_BASE=<your data root> to override." >&2
     exit 1
   fi
 fi
@@ -55,10 +58,10 @@ export PY="$(env_py tx1)"   # default interpreter, HOME-preferred (§6fi)
 ssd_path() {   # ssd_path <abs-path>  -> echoes a path that exists on this node (or the input, unchanged)
   local p="$1"
   [ -e "$p" ] && { echo "$p"; return; }
-  for _src in $SCD_DATA $SCD_DATA; do
+  for _src in $SCD_DATA $_alts; do
     case "$p" in
       "$_src"*) local tail="${p#$_src}"
-                for _dst in $SCD_DATA $SCD_DATA; do
+                for _dst in $SCD_DATA $_alts; do
                   [ -e "$_dst$tail" ] && { echo "$_dst$tail"; return; }
                 done ;;
     esac
@@ -140,8 +143,8 @@ echo "[preflight] gpus visible: ${CUDA_VISIBLE_DEVICES:-unset}"
 # WHY. pip bakes an ABSOLUTE interpreter path into every console-script at install time:
 #     $ head -1 .../envs/state_v0102/bin/state
 #     #!$SCD_DATA/envs/state_v0102/bin/python
-# That path exists on node-a and NOWHERE ELSE -- node-b/node-c mount the same SSD at
-# $SCD_DATA. So the binary dies with the useless
+# That path exists only on the node the env was installed from -- every other node mounts the same root at one
+# of the $SCD_DATA_ALT paths. So the binary dies with the useless
 #     "cannot execute: required file not found"   (exit 127, in ONE second)
 # ...which reads like a missing file, not a missing INTERPRETER. Job 248915 died exactly this way.
 #

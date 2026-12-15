@@ -21,6 +21,9 @@ verify/constants.json
 .lake/
 # W&B offline run staging, when a run is launched from inside the tree.
 wandb/
+# SLURM job output: the batch scripts write logs/<name>_%A_%a.log, relative to the submit
+# directory, and runners/slurm_submit.sh creates the directory before submitting.
+logs/
 # Run roots, if a user points SCD_RUNS / SCD_WORK / SCD_REB_* inside the tree
 # instead of outside it (the defaults are outside).
 runs/

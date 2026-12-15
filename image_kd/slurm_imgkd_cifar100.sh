@@ -1,22 +1,22 @@
 #!/bin/bash
 #SBATCH --job-name=scd_imgkd
-#SBATCH --partition=$SLURM_ACCOUNT.p
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=24G
 #SBATCH --time=2-00:00:00
-#SBATCH --nodelist=node-a
-#SBATCH --output=$SCD_REPO/logs/imgkd_%x_%j.log
+#SBATCH --output=logs/imgkd_%x_%j.log
 set -euo pipefail
+mkdir -p logs
 
 # =============================================================================================================
 # CIFAR-100 knowledge-distillation bed for VISReg -- ONE arm per job.
 #
-#   ARM=kd              sbatch --job-name=scd_imgkd-res56res20-kd    image_kd/slurm_imgkd_cifar100.sh
-#   ARM=visreg_shape    sbatch --job-name=scd_imgkd-res56res20-shape image_kd/slurm_imgkd_cifar100.sh
-#   ...                 (visreg_shapevar | visreg_full | visreg_energy | fitnet | rkd | nst | wkdf)
-#   the four visreg_* arms as one throttled array:
-#                       sbatch --array=0-3%1 --job-name=scd_imgkd-res56res20-visreg image_kd/slurm_imgkd_cifar100.sh
+#   ARM=kd bash runners/slurm_submit.sh image_kd/slurm_imgkd_cifar100.sh \
+#            --job-name=scd_imgkd-res56res20-kd
+#   ARM=visreg_shape (also: visreg_shapevar | visreg_full | visreg_energy | fitnet | rkd | nst | wkdf), same
+#            command with that arm's job name;
+#   the four visreg_* arms as one throttled array: add --array=0-3%1 and drop ARM.
+#   ARM reaches the job because sbatch exports the submitting environment by default (--export=ALL).
 #
 # BLOCKING ORDER (project hard rule -- reproduce THEIR number with THEIR code before trusting ours):
 #   ARM=kd is the PROTOCOL VALIDATION. It runs mdistiller's OWN tools/train.py on a config whose every
@@ -24,18 +24,31 @@ set -euo pipefail
 #   ResNet56->ResNet20 (DKD CVPR'22 Table 1, average of 5 trials). Nothing downstream is interpretable until
 #   it does. The visreg_* arms are prepared but must not be READ before that.
 #
-# WHY --nodelist=node-a: LOG.PREFIX and the CIFAR-100 / teacher-checkpoint symlinks under
-# repos/mdistiller/{data,download_ckpts} point at $SCD_DATA, which is the SSD's NATIVE mount
-# on node-a only (node-b/node-c see it via sshfs at $SCD_DATA -- a different absolute path, and
-# per finding_sshfs_memmap_hang a bad place to stream training data from anyway). CIFAR-100 is 170 MB and is
-# read fully into RAM by torchvision, so one native-SSD read at startup is the whole data cost.
+# DATA LOCALITY. LOG.PREFIX and the CIFAR-100 / teacher-checkpoint symlinks under
+# repos/mdistiller/{data,download_ckpts} all resolve under $SCD_DATA, so point SCD_DATA (and, if your data root
+# is mounted at different absolute paths on different nodes, SCD_DATA_ALT) at a fast local filesystem in
+# config.env rather than pinning the job to one machine: the campaign's own runs carried a `--nodelist` pin here
+# for exactly that reason, and it is gone because it means nothing on anyone else's cluster. A network mount
+# will work but is a poor place to stream training data from. CIFAR-100 is 170 MB and is read fully into RAM by
+# torchvision, so one read at startup is the whole data cost.
+#
+# SUBMIT WITH:  bash runners/slurm_submit.sh image_kd/slurm_imgkd_cifar100.sh --job-name=scd_imgkd-res56res20-kd
+# Nothing cluster-specific is set in the #SBATCH lines above: Slurm does not expand shell variables there, so a
+# `--partition` directive naming one is submitted as that literal text and is silently wrong rather than
+# rejected. The queue, account and QoS come from config.env and reach sbatch through the input variables
+# sbatch(1) documents -- SBATCH_PARTITION / SBATCH_ACCOUNT / SBATCH_QOS (README.md, "Running the SLURM
+# scripts"). Plain `sbatch` works too if you export those yourself and `mkdir -p logs` first: Slurm opens
+# the --output file before this script's first line runs.
+# RECORD, NOT AN ENTRY POINT: the body below sources runners/lab_slurm/preflight.sh, which sources
+# c2s_distill/protocol.sh -- a file of the earlier campaign that is not part of this release -- so the job
+# stops at that line. The flat runners in runners/ reproduce the same arms (README.md's claim table).
 # =============================================================================================================
-source $SCD_REPO/preflight.sh
+source "$SCD_REPO/runners/lab_slurm/preflight.sh"
 cd "$REPO"
 
 # One arm per job. As an ARRAY (the decomposition), the task id selects the arm from DECOMP_ARMS; submit with
-# `--array=0-3%1` so at most ONE of ours runs at a time (GPU fair-share caps: node-a <=5, and 4 other $USER
-# jobs already hold node-a).
+# `--array=0-3%1` so at most one runs at a time (the campaign throttled itself to stay inside a shared GPU
+# fair-share cap; set `%N` to whatever your own allocation allows).
 DECOMP_ARMS=(visreg_shape visreg_shapevar visreg_full visreg_energy)
 if [ -z "${ARM:-}" ] && [ -n "${SLURM_ARRAY_TASK_ID:-}" ]; then
   ARM="${DECOMP_ARMS[$SLURM_ARRAY_TASK_ID]}"

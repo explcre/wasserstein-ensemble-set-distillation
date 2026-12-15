@@ -4,12 +4,12 @@
 #
 # Every check below certifies ONE mathematical statement of the paper and says which one in a comment.
 # Symbolic claims are checked with sympy (`simplify(lhs-rhs) == 0` style); closed-form numeric identities
-# are recomputed from first principles or from the raw cell-eval CSVs under $SCDISTILL_RUNS.
+# are recomputed from first principles or from the raw cell-eval CSVs under $SCD_RUNS.
 #
 # Usage:   python verify_A_symbolic.py            (data-backed checks auto-skip if the CSVs are absent)
 # Exit:    0 = every check PASSED, 1 = at least one genuine FAIL.
 #
-# Checks marked [DATA] need $SCD_RUNS (override with $SCDISTILL_RUNS); they are reported
+# Checks marked [DATA] need $SCD_RUNS (config.env); they are reported
 # as SKIP, never as FAIL, when the tree is missing, so the script is runnable standalone anywhere.
 # =====================================================================================================
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 import numpy as np
 import sympy as sp
 
-RUNS = os.environ.get("SCDISTILL_RUNS", os.environ.get("SCD_RUNS", "runs"))
+RUNS = os.environ.get("SCD_RUNS", "runs")
 
 _RESULTS: list[tuple[str, str, str]] = []          # (status, id, message)
 
@@ -716,7 +716,7 @@ def _agg(path: str, col: str = "pearson_delta"):
 def sec9_data() -> None:
     import glob
     if not os.path.isdir(RUNS):
-        skip("D*", f"{RUNS} not present -- data-backed checks skipped (set $SCDISTILL_RUNS)")
+        skip("D*", f"{RUNS} not present -- data-backed checks skipped (set $SCD_RUNS)")
         return
     try:
         import pandas as pd

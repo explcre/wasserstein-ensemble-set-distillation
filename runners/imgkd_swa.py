@@ -96,7 +96,8 @@ s = np.array([r["single"] for r in rows]); w = np.array([r["within_run_swa"] for
 print(f"\n  single              {s.mean():.2f} +- {s.std(ddof=1):.2f}  (n={len(s)})")
 print(f"  within-run SWA      {w.mean():.2f} +- {w.std(ddof=1):.2f}   ({w.mean()-s.mean():+.2f} vs single)")
 print(f"  across-run soup     {soup:.2f}   (chance = 1.00)")
-out = f"{REPO}/paper/figures/data/imgkd_swa.json"
+# Written where verify_D_supplement.py reads it: $SCD_PAPER if set, else the release root.
+out = f"{os.environ.get('SCD_PAPER') or REPO}/figures/data/imgkd_swa.json"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump({"root": ROOT, "checkpoint": "final epoch; SWA over student_100/200/latest",
            "per_run": rows, "across_run_soup": soup}, open(out, "w"), indent=2)

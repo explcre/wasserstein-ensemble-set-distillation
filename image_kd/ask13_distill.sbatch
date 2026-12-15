@@ -1,13 +1,21 @@
 #!/bin/bash
-#SBATCH --partition=$SLURM_ACCOUNT.p
 #SBATCH --gres=gpu:1
-#SBATCH --nodelist=node-c
 #SBATCH --cpus-per-task=6
 #SBATCH --time=30-00:00:00
-#SBATCH --output=$SCD_WORK/imgkd_nfs/ask13_runs/slurm-%x-%j.out
+#SBATCH --output=logs/ask13_%x_%j.log
 # ASK-13 distil-ensemble: one fresh RN8x4 vs a K-pooled WKD-F teacher.
-# Args via env: K_SEEDS (space list), STUDENT_SEED, OUTDIR, EPOCHS(optional)
+# Args via env: K_SEEDS (space list), STUDENT_SEED, OUTDIR, EPOCHS (optional), EXTRA_ARGS (optional, passed
+# through to distill_ensemble.py). See ENVIRONMENT.md, "Per-job variables".
 set -e
+mkdir -p logs
+
+# SUBMIT WITH:  bash runners/slurm_submit.sh image_kd/ask13_distill.sbatch
+# Nothing cluster-specific is set in the #SBATCH lines above: Slurm does not expand shell variables there, so a
+# `--partition` directive naming one is submitted as that literal text and is silently wrong rather than
+# rejected. The queue, account and QoS come from config.env and reach sbatch through the input variables
+# sbatch(1) documents -- SBATCH_PARTITION / SBATCH_ACCOUNT / SBATCH_QOS (README.md, "Running the SLURM
+# scripts"). Plain `sbatch` works too if you export those yourself and `mkdir -p logs` first: Slurm opens
+# the --output file before this script's first line runs.
 PY=$SCD_PYTHON
 REPO=$SCD_REPO
 EPOCHS=${EPOCHS:-240}

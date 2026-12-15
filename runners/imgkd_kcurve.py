@@ -75,7 +75,8 @@ for K in range(1, N + 1):
     print(f"K={K:2d}  pools={len(accs):3d}  top-1 {np.mean(accs):6.2f} "
           f"(sd {rows[-1]['sd']:.2f}, range {np.min(accs):.2f}-{np.max(accs):.2f})")
 
-out = os.environ.get("SCD_REPO", ".") + "/paper/figures/data/imgkd_kcurve.json"
+# Written where verify_D_supplement.py reads it: $SCD_PAPER if set, else the release root.
+out = (os.environ.get("SCD_PAPER") or REPO) + "/figures/data/imgkd_kcurve.json"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump({"checkpoint": "student_latest (final epoch)", "singles": singles, "curve": rows}, open(out, "w"), indent=2)
 print("wrote", out)

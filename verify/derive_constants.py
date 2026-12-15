@@ -9,7 +9,7 @@ reader and cannot be checked by us.  This script recomputes every one of them fr
 that are on this disk, and for the ones that CANNOT be recomputed it says so, in the JSON, with a
 reason -- rather than leaving them to be quoted.
 
-WHAT IT WRITES.  `paper/verify/constants.json`: one record per constant, each carrying
+WHAT IT WRITES.  `verify/constants.json` (the `--out` default): one record per constant, each carrying
 
     value          the number this script derived (null if not derivable)
     paper_value    what main.tex / the run log prints
