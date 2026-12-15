@@ -200,6 +200,8 @@ experiment, with animated figures you can replay and controls you can move. It a
 The page is a single file, [docs/index.html](docs/index.html); it needs no network and no build step, so you can also download it and open it locally.
 The 中文 button in the header switches the whole page to Chinese and back (点击页面右上角的「中文」按钮可切换中文版本)。 Numbers, author names, dataset and metric names are left as they are, and switching back restores the English text exactly; [docs/check_i18n.py](docs/check_i18n.py) is the check that proves it.
 
+Two figures spell out what a point in those scatter plots is: *A prediction is a matrix* shows the cell-by-gene table a student emits and the single mean row the score reads, and *Two axes out of 2,000* traces one cell from its row of 2,000 numbers to a point, then draws the same 140 cells along genes 1 and 2 and along genes 7 and 12. Every scatter axis on the page is labelled with the gene it stands for. [docs/check_viz.py](docs/check_viz.py) compares an edited copy of the page against the published one: no element id or number may disappear, an existing translation may change only when it is named on the command line, and both language versions must render without a console error.
+
 
 ## Camera-ready additions
 

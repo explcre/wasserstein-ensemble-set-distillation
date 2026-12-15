@@ -8,6 +8,9 @@ import re, sys, io
 from collections import Counter
 
 OLD, NEW = sys.argv[1], sys.argv[2]
+# Any further argument is an English key whose Chinese MAY change in this edit; naming it here is how
+# an intended retranslation is told apart from one lost by accident.
+ALLOW = set(sys.argv[3:])
 fails = []
 def ok(name, good, detail=""):
     print("%-22s %s  %s" % (name, "ok  " if good else "FAIL", detail))
@@ -22,11 +25,22 @@ lost = sorted(ids_o - ids_n)
 ok("1 ids kept", not lost, "removed: %s" % (lost[:6] or "none"))
 ok("1b ids added", True, "new: %s" % (sorted(ids_n - ids_o)[:8] or "none"))
 
+import json
 def zhmap(t):
     m = re.search(r"var ZH = (\{.*?\});\n", t, re.S)
-    return m.group(1) if m else None
-ok("2 ZH map untouched", zhmap(o) is not None and zhmap(o) == zhmap(n),
-   "len %s -> %s" % (len(zhmap(o) or ""), len(zhmap(n) or "")))
+    return json.loads(m.group(1)) if m else None
+# The map may GROW (new figure strings need translations), but an existing English string must never
+# silently change its Chinese -- that is how a translation is lost without the page looking different.
+zo, zn = zhmap(o), zhmap(n)
+changed = [] if (zo is None or zn is None) else [
+    k for sec in zo for k, v in zo[sec].items()
+    if zn.get(sec, {}).get(k) != v and k not in ALLOW]
+ok("2 ZH allowed to change", True, "declared: %s" % (sorted(ALLOW) or "none"))
+ok("2 old ZH entries kept", zo is not None and zn is not None and not changed,
+   "changed/lost: %s" % (changed[:4] or "none"))
+added = [] if (zo is None or zn is None) else [
+    k for sec in zn for k in zn[sec] if k not in zo.get(sec, {})]
+ok("2b ZH entries added", True, "%d new: %s" % (len(added), [a[:28] for a in added[:4]]))
 
 NUM = re.compile(r"\d+(?:[.,]\d+)*%?")
 def visible(path):
