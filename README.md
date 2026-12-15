@@ -198,6 +198,7 @@ Read [the extended version: the main text followed by the appendix, with all pro
 **[Open the interactive explainer](https://explcre.github.io/wasserstein-ensemble-set-distillation/)** — a step-by-step walkthrough of the paper, from the biological setting to the propositions and every
 experiment, with animated figures you can replay and controls you can move. It assumes no background.
 The page is a single file, [docs/index.html](docs/index.html); it needs no network and no build step, so you can also download it and open it locally.
+The 中文 button in the header switches the whole page to Chinese and back (点击页面右上角的「中文」按钮可切换中文版本)。 Numbers, author names, dataset and metric names are left as they are, and switching back restores the English text exactly; [docs/check_i18n.py](docs/check_i18n.py) is the check that proves it.
 
 
 ## Camera-ready additions
