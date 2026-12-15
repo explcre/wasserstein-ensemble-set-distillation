@@ -14,10 +14,14 @@ fail=0
 
 # Patterns are written split (a[b]c) so this script does not itself trip the grep that reads it.
 IDENT='pengchx[3]|explcr[e]|ai-uiu[c]|\buiu[c]\b|\buc[i]\b|zhangla[b]|\bgalax[y]\b|laniake[a]|voyage[r]'
+# This release is public and named, so its OWN canonical addresses are not leaks. They are stripped
+# from a candidate line before it is judged; the account name on its own is still a failure.
+SELF='https://github\.com/explcr[e]/wasserstein-ensemble-set-distillation|https://explcr[e]\.github\.io/wasserstein-ensemble-set-distillation'
 PATHS='/home/[a-z]|/mnt/ss[d]|/srv/dis[k]|/tmp/galaxy_|/lv_scratc[h]'
 
 echo "== 1. anonymity =="
-if hits=$(grep -rniE "$IDENT" . --exclude=check_release.sh --exclude-dir=repos --exclude-dir=__pycache__ --exclude-dir=.git 2>/dev/null); then
+raw=$(grep -rniE "$IDENT" . --exclude=check_release.sh --exclude-dir=repos --exclude-dir=__pycache__ --exclude-dir=.git 2>/dev/null)
+if hits=$(printf '%s\n' "$raw" | sed -E "s#${SELF}##g" | grep -iE "$IDENT"); then
   echo "FAIL: identifying strings present"; echo "$hits" | head -20; fail=$((fail+1))
 else
   echo "ok"

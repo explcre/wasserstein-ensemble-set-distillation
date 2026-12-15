@@ -4,6 +4,7 @@
 [![License MIT](https://img.shields.io/badge/License-MIT-237A57)](LICENSE)
 [![Python 3.10 for training and 3.11 for scoring](https://img.shields.io/badge/Python-3.10%20train%20%7C%203.11%20score-3776AB)](ENVIRONMENT.md)
 [![Paper + appendix](https://img.shields.io/badge/Paper%20%2B%20appendix-PDF-B54038)](docs/paper_with_appendix.pdf)
+[![Interactive explainer](https://img.shields.io/badge/Interactive-explainer-006E66)](https://explcre.github.io/wasserstein-ensemble-set-distillation/)
 
 ## In one minute
 
@@ -192,7 +193,12 @@ bash runners/regen_teacher_sim.sh
 
 Read [the extended version: the main text followed by the appendix, with all proofs and the full experimental detail](docs/paper_with_appendix.pdf). The appendix alone is at [docs/appendix.pdf](docs/appendix.pdf).
 
-<!-- EXPLAINER_LINK -->
+## Interactive explainer
+
+**[Open the interactive explainer](https://explcre.github.io/wasserstein-ensemble-set-distillation/)** — a step-by-step walkthrough of the paper, from the biological setting to the propositions and every
+experiment, with animated figures you can replay and controls you can move. It assumes no background.
+The page is a single file, [docs/index.html](docs/index.html); it needs no network and no build step, so you can also download it and open it locally.
+
 
 ## Camera-ready additions
 
