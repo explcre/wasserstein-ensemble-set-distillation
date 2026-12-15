@@ -14,8 +14,8 @@ it, that is said plainly.
 | `model.py` | The 3.21 M-parameter set-to-set student. Builds a small `StateTransitionPerturbationModel` from the pinned upstream checkout, so the student is the teacher's family rather than a generic MLP. |
 | `earlystop.py` | The patience early-stopper the frozen protocol uses (patience 200 evaluations, min-delta 1e-4, EMA 0.3, min 120k steps). |
 | `state_teacher.py` | Loads the released teacher and extracts its hidden feature, for the feature-alignment arm. |
-| `data.py`, `eval.py`, `flow.py` | The earlier set-distillation pipeline: PCA-latent data path, energy-to-teacher evaluation, and velocity-field distillation. Not on the paper's path; retained because the trainer imports `flow` for `--distill_mode velocity`. |
-| `tests/` | CPU unit tests. `test_wkd_baseline.py` checks the baseline against the official implementation; `test_energy.py`, `test_shape_estimators.py` check the loss primitives; `test_sanity.py`, `test_overfit.py`, `test_holdout.py` are the learnability and generalisation gates of the earlier `set_distill` campaign and are kept as a record of it: `test_sanity.py` and `test_holdout.py` need the dataset, and `test_overfit.py` / `test_holdout.py` import that campaign's `train.py`, which this release does not ship, so `run_all.sh` reports them as SKIP with the reason. The first four tests are self-contained (synthetic tensors, no dataset, no GPU) and are the ones that gate the released code. The mutation scripts that deliberately break the code to confirm the tests can fail — a test that cannot fail is not a test — are part of the campaign, not of this release. |
+| `data.py`, `train.py`, `eval.py`, `flow.py` | The earlier set-distillation feasibility study (`set_distill/README.md`): PCA-latent data path, its energy-distance training loop, energy-to-teacher evaluation, and velocity-field distillation. Not on the paper's path; `flow` is retained because the trainer imports it for `--distill_mode velocity`, and the other three because the study's gates in `tests/` run on them. |
+| `tests/` | CPU unit tests. `test_wkd_baseline.py` checks the baseline against the official implementation; `test_energy.py`, `test_shape_estimators.py`, `test_combined_wkdf_shape.py` check the loss primitives. Those four are self-contained (synthetic tensors, no dataset, no GPU) and are the ones that gate the released code. `test_sanity.py`, `test_overfit.py`, `test_holdout.py` are the learnability and held-out gates of the earlier feasibility study, kept as a record of it; they run on that study's dataset, which this release does not ship (`docs/DATA.md`), so `run_all.sh` reports them as SKIP with that reason — a skip is not a pass. `test_separation_gate.py` is listed by `run_all.sh` as test 5 and belongs to the same study; neither it nor the module it exercises is part of this release, so it skips too. The mutation scripts that deliberately break the code to confirm the tests can fail — a test that cannot fail is not a test — are part of the campaign, not of this release. |
 
 ## The cell bed — `experiments/`
 
@@ -47,16 +47,18 @@ protocol is the published one. `visreg_distiller.py` is the loss shim; `configs/
 ## Launchers — `runners/`
 
 One per experiment, all sourcing `_env.sh` so no path is baked in. `README.md`'s claim table says which runner
-produces which number. Beyond those: `regen_teacher_sim.sh` and `regen_and_score.sh` regenerate and certify the
+produces which number. `slurm_submit.sh` submits one of the batch scripts, turning the cluster entries of
+`config.env` into the `SBATCH_*` input variables `sbatch(1)` documents and creating `logs/` first. Beyond those: `regen_teacher_sim.sh` and `regen_and_score.sh` regenerate and certify the
 teacher's target; `score_group.sh` / `score_ready.sh` emit and score converged runs (and refuse to report
 success on an empty set, which an earlier scorer did); `auto_record.py` is the daemon that scored runs as they
 converged; `dl_*.py` fetch the public inputs; `build_*.sh` build the two environments.
 
 `lab_slurm/` holds the original cluster launchers and their `preflight.sh`. They are superseded by the flat
 runners and are kept as a record of the earlier campaign, including the capacity-ladder runs that Figure 5's
-`state_s` point comes from. They are a record, not an entry point: they `source $SCD_REPO/preflight.sh`, which
-in that campaign sat at the repository root and itself sources `c2s_distill/protocol.sh`, and neither path
-exists in this layout. Use the flat runners.
+`state_s` point comes from. Their `#SBATCH` directives are submittable — no queue, account or node is baked in;
+`slurm_submit.sh` supplies those from `config.env` (`README.md`, *Running the SLURM scripts*) — but the bodies
+are still a record rather than an entry point: `preflight.sh` sources `c2s_distill/protocol.sh`, which is not
+part of this release, so they stop there. Use the flat runners.
 
 ## Camera-ready additions — `rebuttal/`
 
@@ -91,7 +93,7 @@ from `config.env` through `rebuttal/_env.sh`; `README.md` maps every new number 
 Rounds A-D certify the manuscript as submitted. A check the revision overtook is kept but reported as RETIRED (round
 B: RESOLVED where the revision adopted the finding), with the reason and the round-E check that replaces it;
 `derive_constants.py` marks the same entries in `results/constants.json`.
-| `derive_constants.py` | The single producer of every load-bearing constant, writing `results/constants.json`. Constants in the paper are read from there, not typed. |
+| `derive_constants.py` | The single producer of every load-bearing constant. A re-run writes `verify/constants.json` (its `--out` default, gitignored); the campaign's own copy ships as `results/constants.json`, so the two can be diffed. Constants in the paper are read from there, not typed. |
 
 ## Data and results
 
@@ -103,7 +105,9 @@ without retraining.
 ## Naming conventions you will meet in the comments
 
 * `§`-prefixed tags (`§6n`, `§beyondw`, `§ens`) are sections of the campaign's internal run log, cited where a
-  decision was made. They are not paper sections.
+  decision was made. They are not paper sections. `README.md`, *Reading the comments*, covers these and the two
+  other conventions a reader meets in the comments: scheduler job ids, and the campaign's machine and directory
+  names.
 * `dps` / `distilled_plus_wkdf` is the baseline arm: the student trained under WKD-F against the teacher's
   predicted cells.
 * `state_xs` / `state_s` / `state_m` are the student capacity ladder (3.21 M / 5.22 M / 15.86 M parameters).

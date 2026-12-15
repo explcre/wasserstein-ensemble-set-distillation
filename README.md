@@ -68,8 +68,39 @@ are reported as RETIRED (or, in round B, RESOLVED where the revision adopted the
 revised numbers are certified by round E. `verify_D_supplement.py` exits 1 only on known
 defects it lists as XFAIL, each with the measured value.
 
-`docs/DATA.md` says how to obtain each input; `ENVIRONMENT.md` pins the two environments; `THIRD_PARTY.md`
-pins every upstream checkout to a commit.
+`docs/DATA.md` says how to obtain each input; `ENVIRONMENT.md` pins the two environments and lists every
+variable anything here reads; `THIRD_PARTY.md` pins every upstream checkout to a commit.
+
+### 3. Running the SLURM scripts
+
+The flat runners in `runners/` launch processes directly and need no scheduler. The batch scripts
+(`runners/lab_slurm/*.sh`, `image_kd/slurm_*.sh`, `image_kd/ask13_distill.sbatch`) are submitted with:
+
+```bash
+bash runners/slurm_submit.sh image_kd/slurm_imgkd_cifar100.sh --job-name=scd_imgkd-res56res20-kd
+```
+
+No `#SBATCH` line in this release names a queue, an account or a node. Slurm does not expand shell variables in
+those lines, so a directive that mentions one is submitted as literal text and is silently wrong rather than
+rejected — the campaign's own scripts carried exactly that defect, together with a `--nodelist` pin to one of its
+machines, and both are gone. What is left in the directives is what the job needs (`--gres`, `--mem`,
+`--cpus-per-task`, `--time`, `--array`) and an `--output` path relative to the submit directory.
+
+`slurm_submit.sh` supplies the rest from `config.env`, through the input environment variables `sbatch(1)`
+documents: `SCD_SLURM_PARTITION` → `SBATCH_PARTITION` (`-p`), `SCD_SLURM_ACCOUNT` → `SBATCH_ACCOUNT` (`-A`),
+`SCD_SLURM_QOS` → `SBATCH_QOS`, `SCD_SLURM_CONSTRAINT` → `SBATCH_CONSTRAINT` (`-C`), `SCD_SLURM_RESERVATION` →
+`SBATCH_RESERVATION`. An empty entry is left unset, so your cluster's default applies, and an `SBATCH_*` you
+export yourself is kept. Per `sbatch(1)` an environment variable overrides a script directive and a command-line
+option overrides the environment, so anything after the script name wins over both. Plain `sbatch` works just as
+well if you export those variables and `mkdir -p logs` yourself: Slurm opens the `--output` file before the
+script's first line runs and will not create the directory, which is the other thing the wrapper does.
+
+Two of them submit but do not run to completion, and are a record rather than an entry point: every script
+under `lab_slurm/`, and `image_kd/slurm_imgkd_cifar100.sh`, sources `runners/lab_slurm/preflight.sh`, which in
+turn sources `c2s_distill/protocol.sh` — a file of the earlier campaign that is not part of this release — so
+the body stops at that line. The flat runners reproduce the same arms, and the claim table below names the one
+for each number. `image_kd/slurm_ensemble.sh` and `image_kd/ask13_distill.sbatch` do not source it and run as
+shipped.
 
 ---
 
@@ -211,12 +242,12 @@ students, Table S4) are recorded values (W&B run times; the second site's logs) 
 config.env.example    the only machine-specific file; everything else reads it (see runners/_env.sh)
 setup_third_party.sh  clones every upstream dependency at its pinned commit into repos/
 check_release.sh      anonymity + byte-compile + import gates
-.gitignore            bytecode, config.env, repos/, and the outputs the scripts generate
+.gitignore            bytecode, config.env, repos/, logs/, and the outputs the scripts generate
 
 set_distill/          the library: loss legs, the student, early stopping, the WKD-F baseline
   energy.py             every objective on the axis of Table 2, each with its source formula and citation
   wkd_baseline.py       WKD-F, the baseline objective of Eq. (4)
-  model.py  data.py  earlystop.py  flow.py  state_teacher.py  eval.py
+  model.py  data.py  train.py  earlystop.py  flow.py  state_teacher.py  eval.py
   tests/                CPU unit tests, including the mutation scripts that check the tests can fail
 
 experiments/          the cell bed
@@ -228,6 +259,7 @@ experiments/          the cell bed
 
 image_kd/             the CIFAR-100 bed: the shim over the official mdistiller trainer, and its configs
 runners/              one launcher per experiment; all paths come from config.env via _env.sh
+  slurm_submit.sh       submits a batch script with the cluster settings from config.env (see above)
   lab_slurm/            the original cluster launchers, superseded by the flat runners above — kept as record
 verify/               the verification harnesses (A-D: submission; E: camera-ready); every check names what it certifies
 rebuttal/             camera-ready additions: analyses, re-emission and training runners, task lists, results,
@@ -243,16 +275,40 @@ trainer imports a component from an earlier campaign.
 
 ---
 
+## Reading the comments
+
+The comments are the campaign's own, kept as they ran. Three conventions in them will look opaque from outside,
+and none is a pointer you can follow:
+
+* **`§`-prefixed tags** (`§6cg`, `§beyondw`, `§ens`) are sections of the authors' internal experiment log, cited
+  at the point where a decision was made. That log is not part of this release and the tags are not paper
+  sections. Read them as "this was decided, and recorded, elsewhere", and take the surrounding sentence as the
+  whole of the argument — the comments are written so that it is.
+* **Bare six-digit numbers introduced as a job** (`this cost job 248919`, `supersedes 247956/247957`) are job ids
+  from the scheduler the earlier cluster campaign ran on. They identify a run in that log and nothing here.
+* **`node-a` / `node-b` / `node-c`** stand for the three machines of that cluster, and a **`paper/`** prefix on a
+  path for the campaign's own layout, in which this release's top-level directories sat one level down.
+  `paper/main.tex` is the manuscript the verification harnesses were written against. Where such a name appeared
+  in a path the code actually reads or writes, it is gone: paths resolve from `config.env` or from the shipped
+  location.
+
+Not one of the three is rewritten in bulk, and the ones in the released code are left exactly as the runs saw
+them: a mass edit of 700-odd comments would put the code they document at risk for a cosmetic gain, and the tags
+are honest provenance — they record that a choice was made deliberately and when. `CODEMAP.md` translates the
+campaign's names for the arms, students and beds into the paper's.
+
 ## What this code is, and what it is not
 
 **It is the code that ran.** Apart from the path and identity externalisation described below, the executed
 files are unmodified, including comments that argue with earlier versions of the campaign and reference
 internal section numbers. That is deliberate: rewriting them for presentation would break the correspondence
 between the released code and the numbers in the paper. `CODEMAP.md` supplies the translation. One consequence
-to know before reading: `set_distill/README.md` documents the earlier feasibility campaign that the library grew
-out of — a different teacher, cell line and latent space — and opens with that campaign's own audit warning. It
-is kept as a record of where the code came from. It is not about the results in this paper, none of which rest
-on a held-out-perturbation claim; `CODEMAP.md` and this file describe what the released code actually does.
+to know before reading: `set_distill/README.md` documents the earlier feasibility study the library grew out of
+— a different teacher, cell line and latent space — and is kept as a record of where the code came from. Its
+*Scope and limitations* section states that study's one architectural limit: its perturbation conditioner is a
+free embedding lookup carrying no perturbation features, so the held-out-perturbation numbers it reports are not
+evidence of generalization. No result in this paper rests on such a claim; `CODEMAP.md` and this file describe
+what the released code actually does.
 
 **Paths and identity are externalised, not deleted.** Every absolute path became a `$SCD_*` variable read from
 `config.env`; every user, host, account and tracking-entity name is gone. `check_release.sh` fails if one

@@ -445,7 +445,7 @@ def delta_corr_loss(pred: torch.Tensor, ctrl: torch.Tensor, target_delta: torch.
     required so that anti-correlation is penalised) -- exactly the scale/shift `pearson_delta` discards.
     Returns a tensor in [0, 2]; 0 = perfect gene-pattern correlation.
 
-    ⚠ GRADIENT BLOW-UP AT THE DEAD-STUDENT POINT, and the `tol` guard that fixes it (audit 2026-07-28). An
+    Note: GRADIENT BLOW-UP AT THE DEAD-STUDENT POINT, and the `tol` guard that fixes it (audit 2026-07-28). An
     earlier version of this docstring claimed the gradient "is bounded ... no 1/sigma inflation" and that a
     degenerate delta gives "no gradient toward a dead/flat student". BOTH WERE FALSE: d/d(pred) carries a
     1/||dpc|| factor, so as the student's centred mean-delta dies the gradient EXPLODES. Measured (G=2000,

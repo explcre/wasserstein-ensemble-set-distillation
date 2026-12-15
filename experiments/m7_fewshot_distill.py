@@ -2311,7 +2311,7 @@ def train_multidrug_matched(clouds, ctrl_pools, dim, n_drugs, steps, bs, device,
             # no held-out real cell is ever read: task-ALIGNED, not test-leaking (design doc §5).
             # ADD-to-WKD-F is the pre-registered primary (§4): WKD-F supplies the absolute magnitude anchor that
             # `metalign ALONE` lacked when it lost -0.040 in §6gz-metalign-SCREEN.
-            # ⚠ TEACHER-ONLY FIREWALL (audit 2026-07-28), mirroring `denoise_shift_t and src == "teacher"` above.
+            # Note: TEACHER-ONLY FIREWALL (audit 2026-07-28), mirroring `denoise_shift_t and src == "teacher"` above.
             # The dps cloud list is `tea_clouds + real_clouds`, and cloud_weights draws drug-uniform then
             # source-uniform, so with 347 real-train perts of 834 supervising clouds ~41.6% of steps would hand
             # `tgt` a REAL train cloud, NOT the teacher. Without this gate: (a) the design's §2/§5 claim that the

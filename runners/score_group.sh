@@ -5,7 +5,7 @@
 # done nothing), and a scorer that reports success while scoring zero runs is worse than one that fails.
 # This one COUNTS what it found and refuses to claim success on an empty set.
 #
-# ⚠ THE EVAL CONTROL BLOCK IS SEED-DERIVED. m7:3564 builds ctrl_te from `default_rng(args.seed + 20260713)`, and
+# Note: THE EVAL CONTROL BLOCK IS SEED-DERIVED. m7:3564 builds ctrl_te from `default_rng(args.seed + 20260713)`, and
 # ctrl_te is BOTH the model's prediction input AND cell-eval's delta reference. So a run must be re-scored at ITS
 # OWN seed, or it is compared against a different eval realization -- worth up to 0.0177, the size of the whole
 # effect. The seed is read back out of the run directory name.

@@ -215,7 +215,7 @@ def load_config(path: str) -> dict:
 def assert_teacher_is_fit(ckpt_path: str, metrics_csv: str, val_col: str = "val_loss"):
     """A teacher must be FIT, not merely PRESENT. Returns a dict describing how it was selected.
 
-    ⚠ THIS FUNCTION REPLACES A WRONG ONE. My first version compared `best.ckpt`'s `global_step` against the
+    Note: THIS FUNCTION REPLACES A WRONG ONE. My first version compared `best.ckpt`'s `global_step` against the
     configured `max_steps` and REFUSED anything below 90%. That is **wrong**, and it would have rejected a
     correctly early-stopped model: `global_step` in a best-val checkpoint records **where the best validation
     occurred**, NOT where training stopped. Our ST-HVG teacher reads global_step=12,000 against max_steps=200,000

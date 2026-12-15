@@ -25,7 +25,7 @@ for SJ in "$RUNS"/*/*/summary.json; do
   CK=$(ls "$RUN"/resume_*.pt 2>/dev/null | head -1)
   [ -z "$CK" ] && { echo "[skip] $RUN has no ckpt"; continue; }
   ARM=$(basename "$CK" .pt); ARM=${ARM#resume_}
-  # ⚠ THE EVAL CONTROL BLOCK IS SEED-DERIVED. m7:3564 builds ctrl_te from
+  # Note: THE EVAL CONTROL BLOCK IS SEED-DERIVED. m7:3564 builds ctrl_te from
   # `np.random.default_rng(args.seed + 20260713)`, and ctrl_te is BOTH the model's prediction input AND
   # cell-eval's delta reference. So --seed changes the EVAL DATA, not just the training run. Scoring a run at a
   # seed other than its own, then pairing it against a baseline scored at the baseline's seed, compares models on
