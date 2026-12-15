@@ -1,12 +1,18 @@
-"""Test 4: held-out generalization (the headline feasibility test).
+"""Test 4: the held-out-perturbation battery of the set_distill feasibility study.
+
+HOW TO READ IT. The student conditions on a free `nn.Embedding` row per perturbation, so a
+perturbation absent from training keeps its random row: a margin here is the mean shift shared
+across the training perturbations, not generalization to an unseen perturbation's identity. See
+"Scope and limitations" in set_distill/README.md before quoting any number this prints.
 
 Train on the train split of perturbations, then on HELD-OUT perturbations compare the
 distilled student to predict-control and untrained baselines on:
   * energy-to-teacher (distillation target),
   * energy-to-real  and mean_l2-to-real (does matching the teacher also track truth?).
 
-PASS if the student beats BOTH baselines on held-out energy-to-teacher. The real-space
-comparison is reported honestly whether or not it also wins.
+PASS is exactly that criterion -- the student beats BOTH baselines on held-out
+energy-to-teacher -- and nothing more. The real-space comparison is reported honestly whether
+or not it also wins.
 """
 import os
 import sys
@@ -44,7 +50,8 @@ def main():
     print("[4] student beats both baselines on E->real   :", beats_real)
     with open(os.environ.get("SCD_DATA", "data") + "/set_distill_cache/holdout_result.json", "w") as f:
         json.dump(res, f, indent=2)
-    print("TEST 4:", "PASS" if beats_teacher else "FAIL", "(distillation generalizes)")
+    print("TEST 4:", "PASS" if beats_teacher else "FAIL",
+      "(beats both baselines on held-out energy-to-teacher; see README.md, Scope and limitations)")
     return beats_teacher
 
 

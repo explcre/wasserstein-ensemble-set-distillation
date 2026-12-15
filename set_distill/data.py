@@ -5,7 +5,7 @@ cells, adata_real = ground truth; obs['gene'] is the perturbation, 'non-targetin
 fits a PCA-50 on the REAL control cells, and projects every cell into that 50-d latent. All
 distillation/eval then happens in the shared PCA-50 space so energy distances are stable.
 
-Results are cached to an npz on the node-a SSD so repeated runs are instant.
+Results are cached to an npz under `$SCD_DATA` so repeated runs are instant.
 """
 from __future__ import annotations
 import os
