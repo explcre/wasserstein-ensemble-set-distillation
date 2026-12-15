@@ -1,0 +1,22 @@
+{
+ "n_test": 10000,
+ "members_files": [
+  "$SCD_CIFAR_E12/pool_wkdf_k3_regress/m0/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdf_k3_regress/m1/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdf_k3_regress/m2/student_latest"
+ ],
+ "members": [
+  76.01000213623047,
+  75.91000366210938,
+  76.38999938964844
+ ],
+ "pool_softmax": 77.91999816894531,
+ "pool_logit": 78.0,
+ "expected_members": [
+  76.01,
+  75.91,
+  76.39
+ ],
+ "expected_pool_softmax": null,
+ "verdict": "POOL_EVAL_PASS"
+}

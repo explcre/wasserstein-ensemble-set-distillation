@@ -1,0 +1,52 @@
+{
+ "S_members": 14,
+ "K1_mean_deficit": 0.126284348287002,
+ "v_quadratic": 0.03596282576886842,
+ "v_scaled_exact": 0.033395844584095113,
+ "exact_over_quadratic": 0.9286212601514913,
+ "share_quadratic": 0.28477658757154106,
+ "share_scaled": 0.264449593612326,
+ "share_ci_pert_bootstrap": [
+  0.2745531354275713,
+  0.2941036330687714
+ ],
+ "share_member_jackknife_se": 0.010038172204206016,
+ "fitted_eq5": {
+  "c_inf": 0.0926,
+  "v": 0.0332,
+  "share": 0.26391096979332274
+ },
+ "pools_of_5": [
+  {
+   "members": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "observed_gain": 0.024261829831847267,
+   "predicted_gain": 0.02606641181597802,
+   "ratio": 0.9307698352626889,
+   "per_pert_corr": 0.9191970300792718
+  },
+  {
+   "members": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "observed_gain": 0.027567204338994938,
+   "predicted_gain": 0.02975501035715478,
+   "ratio": 0.9264726850402937,
+   "per_pert_corr": 0.9369470144125089
+  }
+ ],
+ "gain_spearman_with": {
+  "member_disagreement_v_p": 0.9121686641588661,
+  "effect_size_norm_Delta_c": -0.8486571603534249,
+  "mean_member_deficit": 0.8780159216166564
+ }
+}

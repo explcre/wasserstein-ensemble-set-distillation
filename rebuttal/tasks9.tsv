@@ -1,0 +1,2 @@
+pool5_calib_Eq19	0	$SCD_RUNS/calib_fold/calib10_seed0,$SCD_RUNS/calib_fold/calib10_seed1,$SCD_RUNS/calib_fold/calib10_seed2,$SCD_REB_TRAIN/calib_seed3,$SCD_REB_TRAIN/calib_seed4	1	--offset_calib --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json
+pool5_calib_fold	0	$SCD_RUNS/calib_fold/calib10_seed0,$SCD_RUNS/calib_fold/calib10_seed1,$SCD_RUNS/calib_fold/calib10_seed2,$SCD_REB_TRAIN/calib_seed3,$SCD_REB_TRAIN/calib_seed4	1	

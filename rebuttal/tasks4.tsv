@@ -1,0 +1,6 @@
+arm_ot3_s0	0	$SCD_REB_TRAIN/ot3_seed0	1	--emit_members_cells
+arm_ot3_s1	1	$SCD_REB_TRAIN/ot3_seed1	1	--emit_members_cells
+arm_ot3_s2	2	$SCD_REB_TRAIN/ot3_seed2	1	--emit_members_cells
+arm_ot27_s0	0	$SCD_REB_TRAIN/ot27_seed0	1	--emit_members_cells
+arm_ot27_s1	1	$SCD_REB_TRAIN/ot27_seed1	1	--emit_members_cells
+arm_ot27_s2	2	$SCD_REB_TRAIN/ot27_seed2	1	--emit_members_cells

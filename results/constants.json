@@ -1,0 +1,530 @@
+{
+  "Delta_c_sq": {
+    "estimator": "mean over the 70 eval perts of ||center_g(m_p - c)||^2 (sum over the 2000 genes)",
+    "note": "",
+    "paper_value": "3.7353",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_real.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 3.7352655503192205
+  },
+  "_meta": {
+    "cells_per_member": 256,
+    "control_block_md5": "c07c4325f2aaf326ce17e674f8ad3580",
+    "generated_by": "$SCD_REPO/paper/verify/derive_constants.py",
+    "mc_reps": 200,
+    "n_eval_perts": 70,
+    "n_members": 5,
+    "numpy": "2.2.6",
+    "python": "3.10.12",
+    "runtime_s": 40.9,
+    "seed": 0
+  },
+  "block_effect_max": {
+    "estimator": "for each seed, its certified score on its OWN seed-derived eval control block minus the score of the SAME checkpoint emitted and scored on block 0 (ens_reps/m{s}); the paper's 'up to 0.0177' is the max over seeds 0-4",
+    "note": "Reproduces exactly over seeds 0-4 (seed 3: 0.897365 own vs 0.879722 on block 0). Over seeds 0-9 the max is more than twice that, so 'up to 0.0177' understates the confound the paper is warning about.",
+    "paper_value": "0.0177",
+    "sources": [
+      "$SCD_RUNS/beyondw_full/*/celleval/*/agg_results.csv",
+      "$SCD_RUNS/_fix/dps_more_*/ce/agg_results.csv",
+      "$SCD_RUNS/ens_reps/m*/celleval/agg_results.csv"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "max_over_seeds_0_4": 0.017643,
+      "max_over_seeds_0_9": 0.035512,
+      "per_seed_own_minus_block0": {
+        "0": 0.0,
+        "1": 0.015485,
+        "2": 0.008308,
+        "3": 0.017643,
+        "4": 0.008302,
+        "5": 0.004601,
+        "6": 0.004811,
+        "7": 0.013782,
+        "8": 0.035512,
+        "9": 0.02874
+      }
+    }
+  },
+  "budget_bias_partition": {
+    "estimator": "split the seed-0 member's error u_p = mu_hat_p - m_p into the across-perturbation mean b = (1/P) sum_p u_p and the residual u_p - b, and take their mean squared norms",
+    "note": "THIS IS WHY THE BUDGET CANNOT BE A DECOMPOSITION.  These two rows are orthogonal by construction and already account for 100.0% of the total error energy on their own.  The three noise rows (measurement noise, seed variance, plug-in) are sub-parts of the pert-specific row, not siblings of it.  Five rows built this way cannot sum to 100% except by coincidence, and the measured split is 18/82, not 9/21.",
+    "paper_value": "9% and 21% (sum 30%)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/*.h5ad"
+    ],
+    "status": "MISMATCH",
+    "value": {
+      "pert_specific_energy": 0.6244,
+      "pert_specific_pct": 82.1,
+      "shared_offset_energy": 0.1359,
+      "shared_offset_pct": 17.9,
+      "sums_to_pct": 100.0
+    }
+  },
+  "budget_bias_residual_energy": {
+    "estimator": "total error energy minus (measurement noise + seed variance + plug-in noise); this is what is left for the two bias rows (pert-specific + shared offset)",
+    "note": "NEGATIVE.  With the reproduced plug-in row the three noise channels alone are 153% of the total they are meant to decompose, so the two bias rows cannot be non-negative.  The five-way split is not a decomposition.",
+    "paper_value": "0.2173 implied (21%+9% of 0.7603)",
+    "sources": [
+      "derived above"
+    ],
+    "status": "MISMATCH",
+    "value": -0.4039402811603222
+  },
+  "budget_measurement_noise_energy": {
+    "estimator": "mean over the 70 perts of the exact sampling variance of the 500-cell real mean, sum_g Var_cells(g)/500, raw (uncentered) -- gene-centered variant 0.3202, P_perp variant 0.3135",
+    "note": "Reproduces 0.3181 to 1.2%.  0.3181 is never defined in the run log; this is what it is, and it is the only input to the budget's withdrawn self-calibration sqrt(1-0.3181/3.7353).",
+    "paper_value": "0.3181 (B200_RUN_LOG.md:542)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_real.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.3221709253932599
+  },
+  "budget_plugin_noise_energy": {
+    "estimator": "mean over the 70 perts of the exact sampling variance of the seed-0 member's 256-cell predicted mean, sum_g Var_cells(g)/256, raw -- same gauge as the 0.7603 total",
+    "note": "CAMERA-READY: The camera-ready's Proposition 3 no longer uses this plug-in: it estimates E||z_c||^2 as the variance of the emitted mean across disjoint input blocks, with no independence assumption between cells.",
+    "paper_value": "0.0243 (ReproducibilityChecklist only; the main text and supplement no longer use it)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "MISMATCH",
+    "value": 0.6354195018488162
+  },
+  "budget_seed_variance_energy": {
+    "estimator": "mean over perts of the unbiased across-member variance (1/(K-1)) sum_k ||mu_hat_pk - mean_k mu_hat_pk||^2, K=5 independently seeded students emitted on ONE control block",
+    "note": "Reproduces 0.2006 to 3%.  Valid as 'seed variance' only because all five members are conditioned on the same 256 control cells, so the control draw cancels.",
+    "paper_value": "0.2006 (m7_fewshot_distill.py:4777)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.2066837247664313
+  },
+  "budget_shares_sum": {
+    "estimator": "sum of the five printed shares",
+    "note": "Arithmetically explained: the three measurable rows are 0.3181/0.7603=41.8%, 0.2006/0.7603=26.4%, 0.0243/0.7603=3.2% -> 42+26+3=71, leaving 29 for the two bias rows, which were printed as 21+9=30.  The rows were rounded independently, exactly as audit A says.",
+    "paper_value": "101",
+    "sources": [
+      "B200_RUN_LOG.md:534-540"
+    ],
+    "status": "DERIVED",
+    "value": 101.0
+  },
+  "budget_total_error_energy": {
+    "estimator": "mean over the 70 eval perts of ||mu_hat_p - m_p||^2, seed-0 member on control block 0, RAW (no gene-centering, no P_perp).  Centered variant 0.7516; P_perp variant 0.6760",
+    "note": "This pins the budget's scale: the five shares are shares of a squared-error ENERGY in log1p expression units, NOT of the 0.1118 metric deficit that Table 1 labelled them with.",
+    "paper_value": "0.7603 (m7_fewshot_distill.py:4777 comment)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/*.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.7603338708481852
+  },
+  "bures_identity_max_abs_err": {
+    "estimator": "max over 50 random 64-gene diagonal pairs of |tr(S1+S2-2(S2^1/2 S1 S2^1/2)^1/2) - sum_g (s1-s2)^2|, float64 numpy.linalg.eigh",
+    "note": "The IDENTITY is true and reproduces at machine precision; the specific figure 1.8e-15 has no artifact and is not stable across implementations (audit A got 2.8e-14).  Quote an order of magnitude, not a digit.",
+    "paper_value": "1.8e-15",
+    "sources": [
+      "this file"
+    ],
+    "status": "MISMATCH",
+    "value": 1.0658141036401503e-14
+  },
+  "control_reference_resample_sd": {
+    "estimator": "seed-0 member's 256 emitted cells and the 500 real cells held FIXED; only the control reference is redrawn, replaying m7's construction (subsample the 4308 plate-10 C32 DMSO cells to --n_ctrl 2000, permute, take the second half as ctrl_te); sd of pearson_delta over the redraws",
+    "note": "This is the reference-only half of the confound; the 0.0177 above additionally changes the cells the model conditions on.",
+    "paper_value": "0.0052",
+    "sources": [
+      "$SCD_DATA/arc_data/tahoe_holdout_h5ad/c26.h5ad",
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/*.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "mean": 0.89432,
+      "n_resamples": 200,
+      "range": [
+        0.88056,
+        0.90864
+      ],
+      "score_at_block0": 0.884682,
+      "sd": 0.00569
+    }
+  },
+  "deficit_vs_emitted_cells": {
+    "estimator": "seed-0 member re-scored on random subsets of its own 256 emitted cells; the 1/n slope taken between the two largest n and extrapolated",
+    "note": "CAMERA-READY: Subsampling one emission's own cells (this estimator) is not the camera-ready's test, which emits NEW distinct cells through disjoint input blocks (rebuttal/results/nsweep_S*.json). The +0.0026 it contradicted is gone.",
+    "paper_value": "observed 200->1000 distinct-cell gain 0.0057 vs 0.0058 predicted; extrapolated 0.0068 (camera-ready)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "gain_256_to_1024_implied": 0.04452,
+      "gain_256_to_inf": 0.05937,
+      "points": {
+        "128": 0.174684,
+        "256": 0.115318,
+        "32": 0.371118,
+        "64": 0.258028
+      }
+    }
+  },
+  "emit_1024_gain": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "CAMERA-READY: the submitted number is no longer printed.",
+    "paper_value": "-- (the +0.0026 sentence is removed in the camera-ready)",
+    "sources": [
+      "B200_RUN_LOG.md:601"
+    ],
+    "status": "RETIRED",
+    "value": null
+  },
+  "gap_closed_pct": {
+    "estimator": "(+0.017866, the paired K=5 gain) / (ceiling - 0.884682, the seed-0 member)",
+    "note": "CAMERA-READY: vs_derived_block0 is the camera-ready's.",
+    "paper_value": "30% (camera-ready, against 0.9451)",
+    "sources": [
+      "derived above"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "vs_0.9471": 28.6,
+      "vs_derived_block0": 29.6,
+      "vs_derived_fullplate": 28.7
+    }
+  },
+  "gpu_mem_gb": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "Prose only.",
+    "paper_value": "9.8",
+    "sources": [
+      "B200_RUN_LOG.md:43"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "kcurve_nested_fit_as_printed": {
+    "estimator": "deficit(K) = c_inf + v/K over K in {1,2,3,5,8,10,14} from runs/kcurve, exactly as main.tex does",
+    "note": "CAMERA-READY: the submitted number is no longer printed.",
+    "paper_value": "-- (withdrawn in the camera-ready as biased; the submission printed c_inf=0.0928, v=0.0225, R2=0.995)",
+    "sources": [
+      "$SCD_RUNS/kcurve/K*/celleval/agg_results.csv"
+    ],
+    "status": "RETIRED",
+    "value": {
+      "R2": 0.99452,
+      "c_inf": 0.092775,
+      "v": 0.022487
+    }
+  },
+  "kcurve_reps_two_point": {
+    "estimator": "two-point 1/K fit: K=1 is the mean deficit of all TWELVE independently seeded members scored on block 0, K=4 the mean of the three DISJOINT 4-member pools",
+    "note": "Independent of the ens_s5 adata and of any member selection; agrees with the combinatorial fit to 1%.",
+    "paper_value": "-- (not in the paper)",
+    "sources": [
+      "$SCD_RUNS/ens_reps/m*/celleval/agg_results.csv",
+      "$SCD_RUNS/ens_reps/pool*/celleval/agg_results.csv"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "deficit_K1_mean_of_12": 0.125678,
+      "deficit_K4_mean_of_3_disjoint_pools": 0.101037,
+      "v": 0.032854
+    }
+  },
+  "kcurve_unbiased_fit": {
+    "estimator": "deficit(K) = c_inf + v/K fitted to the mean deficit over ALL C(5,K) subsets of the five members of ens_s5, every point on one control block",
+    "note": "CAMERA-READY: A different estimator from the camera-ready's (all C(5,K) subsets of the five ens_s5 members, one block). The nested curve this entry argued against is withdrawn in the camera-ready as biased; Eq. (5) is now fitted on disjoint pools (runners/kcurve_unbiased.sh).",
+    "paper_value": "c_inf=0.0926, v=0.0332, R2=0.999 (camera-ready Eq. (5), fitted on DISJOINT pools of the 12 K-curve members)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "R2": 0.99986,
+      "c_inf": 0.091514,
+      "n_subsets": {
+        "1": 5,
+        "2": 10,
+        "3": 10,
+        "4": 5,
+        "5": 1
+      },
+      "points": {
+        "1": 0.121713,
+        "2": 0.106828,
+        "3": 0.101662,
+        "4": 0.099038,
+        "5": 0.097451
+      },
+      "v": 0.030272
+    }
+  },
+  "member_scores_on_block0": {
+    "estimator": "the pooled 1280-cell cloud split into its five 256-cell member blocks, each scored on the shared block-0 control",
+    "note": "",
+    "paper_value": "0.884682/0.874698/0.875975/0.879722/0.876359",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": [
+      0.884682,
+      0.874698,
+      0.875975,
+      0.879722,
+      0.876359
+    ]
+  },
+  "metric_ceiling_block0": {
+    "estimator": "per perturbation: split the 500 real cells into random disjoint halves, correlate the two half-deltas against a SHARED control mean; Spearman-Brown 2r/(1+r) and sqrt() are applied PER PERTURBATION and then averaged over the 70; control reference = the 1000-cell block-0 control the metric itself uses",
+    "note": "CAMERA-READY: the submitted number is no longer printed.",
+    "paper_value": "0.9451 (camera-ready: split-half on the arms' block, Spearman-Brown)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_real.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "ceiling": 0.9451,
+      "r_full_SB": 0.8939,
+      "r_half": 0.8111
+    }
+  },
+  "metric_ceiling_fullplate": {
+    "estimator": "identical estimator, control reference = the mean of ALL plate10 C32 DMSO cells (what experiments/metric_ceiling_probe.py uses via beyond_teacher_probe.per_plate_ctrl_means)",
+    "note": "CAMERA-READY: The camera-ready prints both: 0.9451 on the arms' own control block, 0.9469 on the full plate.",
+    "paper_value": "0.9469 (camera-ready, full-plate control reference)",
+    "sources": [
+      "$SCD_DATA/arc_data/tahoe_holdout_h5ad/c26.h5ad",
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_real.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "ceiling": 0.9469,
+      "r_full_SB": 0.8973,
+      "r_half": 0.8171
+    }
+  },
+  "n_eval_perts": {
+    "estimator": "count of non-control groups in the emitted adata",
+    "note": "",
+    "paper_value": "70",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata"
+    ],
+    "status": "DERIVED",
+    "value": 70.0
+  },
+  "pearson_delta_ens_s5": {
+    "estimator": "eq.(1) recomputed from raw cells: mean over 70 perts of corr_g(pooled mean - c, real mean - c)",
+    "note": "",
+    "paper_value": "0.9025",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/*.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.9025489056700425
+  },
+  "prop3_cap_derivable": {
+    "estimator": "||z_c||^2/(2||Delta_c||^2) evaluated with the only estimable ||z_c||^2; 'mean_of_ratios' is the per-perturbation form eq.(1) actually implies",
+    "note": "CAMERA-READY: Different estimators of the same cap: the plug-ins here treat the 256 emitted cells as independent draws, while the camera-ready estimates E||z_c||^2 without that assumption, as the variance of the emitted mean across disjoint control-input blocks (rebuttal/results/nsweep_S256.json, ~10x smaller), and observes the cap reached (0.0068 extrapolated). The submitted 0.0033 / ~0.004 this entry contradicted is gone.",
+    "paper_value": "0.0064 [0.0058,0.0071] at 256-cell blocks (camera-ready; disjoint-block variance over 14 checkpoints)",
+    "sources": [
+      "derived above"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "mean_of_ratios_centered": 0.08731,
+      "mean_of_ratios_perp": 0.08005,
+      "ratio_of_means_perp": 0.06217,
+      "ratio_of_means_raw": 0.08506
+    }
+  },
+  "rao_blackwell_noise_share": {
+    "estimator": "numerator: mean over the 70 eval perts of sum_g Var(teacher cloud, ddof=1)/256, i.e. the sampling variance of a 256-cell resample of the teacher's mean.  Denominator: that plus the systematic mean leg, computed both ways available on disk",
+    "note": "BOTH inputs reproduce exactly: 0.5917 is sum_g Var(teacher)/256 and 0.6100 is ||mu_teacher - mu_student||^2, the seed-0 student against its own teacher, both averaged over the 70 eval perturbations.  49.2% -> 49%.  This number was listed as untraceable by both audits; it is derivable, and this is the derivation.  It does describe the eval perturbations, not the training ones the leg actually fires on.",
+    "paper_value": "49% (from 0.5917 of 0.6100, m7_fewshot_distill.py:2059-2062)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/teacher/adata_pred.h5ad",
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/*.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "resampling_noise_sum_g_Var_over_256": 0.5917,
+      "share_if_denominator_is_real_leg_pct": 36.5,
+      "share_if_denominator_is_student_leg_pct": 49.2,
+      "systematic_mean_leg_vs_real": 1.0309,
+      "systematic_mean_leg_vs_student": 0.61
+    }
+  },
+  "regen_reproduction_gap": {
+    "estimator": "|agg pearson_delta of the regenerated seed-0 emission - that of the --ensemble_from K=1 emission|, both full float64 precision",
+    "note": "The two agree in all 16 printed digits, i.e. the gap is 0.0, not 3e-10.  The claim is stronger than printed; the printed figure has no artifact.",
+    "paper_value": "3e-10",
+    "sources": [
+      "$SCD_RUNS/_validate_regen/celleval/agg_results.csv",
+      "$SCD_RUNS/ens_official/k1/celleval/agg_results.csv"
+    ],
+    "status": "MISMATCH",
+    "value": 0.0
+  },
+  "seed_variance_share": {
+    "estimator": "v from the unbiased combinatorial 1/K fit, divided by (a) the mean single-member deficit measured on the SAME control block and (b) the paper's 0.1118 = 1 - 0.8882",
+    "note": "CAMERA-READY: The camera-ready agrees with the 24-27% derived here; the nested-curve 20% this entry argued against is withdrawn. The fit-free 26.4% is rebuttal/analysis.py ambiguity (verify_E E-P45*).",
+    "paper_value": "26% (Eq. (5), disjoint pools) and 26.4% [25.5,27.3]% measured without a fit (camera-ready)",
+    "sources": [
+      "derived above"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "share_of_0.1118_pct": 27.1,
+      "share_of_own_K1_deficit_pct": 24.1,
+      "v": 0.030272
+    }
+  },
+  "shared_offset_share": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "A share of the same unproduced error budget; no artifact.",
+    "paper_value": "36%",
+    "sources": [
+      "B200_RUN_LOG.md:691"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "short_screen_overpromise_cases": {
+    "estimator": "count of primary records of a short screen over-promising",
+    "note": "CAMERA-READY: The camera-ready says three, as every primary record does.",
+    "paper_value": "three (camera-ready supplement)",
+    "sources": [
+      "EXPERIMENTS.md:16236",
+      "EXPERIMENTS.md:16514",
+      "B200_RUN_LOG.md:66",
+      "B200_RUN_LOG.md:278",
+      "ONBOARDING.md:321",
+      "report/RESULTS_wkdf_campaign.md:96"
+    ],
+    "status": "DERIVED",
+    "value": 3.0
+  },
+  "steps_per_sec_dps": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "Prose only; no timing log on disk.",
+    "paper_value": "65",
+    "sources": [
+      "B200_RUN_LOG.md:48"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "steps_per_sec_sinkhorn": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "Prose only.",
+    "paper_value": "30",
+    "sources": [
+      "B200_RUN_LOG.md:48"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "swa_gain": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "No run with swa_frac>0 exists under $SCD_RUNS.  The source is an 80k-step ALLOW_SHORT screen at n=3 that EXPERIMENTS.md:16163 itself labels NOT converged, quoted beside converged 800k numbers.",
+    "paper_value": "+0.009",
+    "sources": [
+      "EXPERIMENTS.md:16167"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "teacher_params_m": {
+    "estimator": "-",
+    "note": "No teacher checkpoint or config on this box; the number appears only as prose and as a hard-coded plotting constant (report/figures/build_plots.py:158).",
+    "paper_value": "108.7M",
+    "sources": [
+      "RESULTS.md:46 (prose)",
+      "ONBOARDING.md:12 (prose)"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "teacher_pearson_delta": {
+    "estimator": "eq.(1) applied to the STATE teacher's own simulated cells for the same 70 perturbations, once against the 1000-cell block-0 control the student is scored on and once against the mean of all 4308 plate-10 C32 DMSO cells (the reference beyond_teacher_probe.py uses)",
+    "note": "The teacher's score is reference-dependent at the third decimal, so '0.8472' needs its control reference stated; it is also NOT the reference the student's 0.8882 uses.",
+    "paper_value": "0.8472",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/teacher/*.h5ad",
+      "$SCD_DATA/arc_data/tahoe_holdout_h5ad/c26.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": {
+      "on_block0_control": 0.84264,
+      "on_fullplate_control": 0.847166
+    }
+  },
+  "wkdf_loss_ratio1_batch": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "CAMERA-READY: the submitted number is no longer printed.",
+    "paper_value": "-- (no longer printed)",
+    "sources": [
+      "B200_RUN_LOG.md:1010"
+    ],
+    "status": "RETIRED",
+    "value": null
+  },
+  "wkdf_loss_ratio2_batch": {
+    "estimator": "no estimator: no artifact on disk",
+    "note": "CAMERA-READY: the submitted number is no longer printed.",
+    "paper_value": "-- (no longer printed)",
+    "sources": [
+      "B200_RUN_LOG.md:1011"
+    ],
+    "status": "RETIRED",
+    "value": null
+  },
+  "zc_sq_as_printed": {
+    "estimator": "no estimator of the sampling variance of the predicted mean, in any gauge, on any member, returns 0.0243",
+    "note": "CAMERA-READY: The re-emission on disjoint control-input blocks that this note asked for now exists (rebuttal tasks mem14_S256_B3 / mem14_S200_B5) and gives the camera-ready cap; no estimator returns 0.0243.",
+    "paper_value": "0.0243 (ReproducibilityChecklist only)",
+    "sources": [
+      "B200_RUN_LOG.md:581 (prose)",
+      "b200/run_ratio.sh:7 (comment)"
+    ],
+    "status": "NOT_DERIVABLE",
+    "value": null
+  },
+  "zc_sq_plugin_centered": {
+    "estimator": "same, on the gene-centered vector -- main.tex's current wording, 'the emission's own centered mean-variance'",
+    "note": "CAMERA-READY: Same estimator on the gene-centered vector.",
+    "paper_value": "-- (gauge not stated in the paper)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.5161187624420337
+  },
+  "zc_sq_plugin_perp": {
+    "estimator": "same, additionally projected off Delta_c -- the quantity eq.(H) actually charges",
+    "note": "",
+    "paper_value": "-- (not reported)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "DERIVED",
+    "value": 0.46440616471161017
+  },
+  "zc_sq_plugin_raw": {
+    "estimator": "mean over perts of the sampling variance of the seed-0 member's 256-cell predicted mean, raw squared norm (= sum_g Var_cells(g)/256, the exchangeable plug-in); averaged over all five members instead it is 0.5874",
+    "note": "CAMERA-READY: See budget_plugin_noise_energy and prop3_cap_derivable.",
+    "paper_value": "0.0243 (ReproducibilityChecklist only; the main text and supplement no longer use it)",
+    "sources": [
+      "$SCD_RUNS/ens_s5/adata/distilled_plus_wkdf/adata_pred.h5ad"
+    ],
+    "status": "MISMATCH",
+    "value": 0.6354195018488162
+  }
+}

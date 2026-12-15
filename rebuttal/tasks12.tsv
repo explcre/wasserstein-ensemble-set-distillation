@@ -1,0 +1,6 @@
+one_statem1_s0_b0	0	$SCD_REB_TRAIN/statem1_seed0	1	--emit_members_cells --student_arch state_m
+one_statem1_s1_b0	0	$SCD_REB_TRAIN/statem1_seed1	1	--emit_members_cells --student_arch state_m
+one_statem1_s2_b0	0	$SCD_REB_TRAIN/statem1_seed2	1	--emit_members_cells --student_arch state_m
+one_statem3_s0_b0	0	$SCD_REB_TRAIN/statem3_seed0	1	--emit_members_cells --student_arch state_m
+one_statem3_s1_b0	0	$SCD_REB_TRAIN/statem3_seed1	1	--emit_members_cells --student_arch state_m
+one_statem3_s2_b0	0	$SCD_REB_TRAIN/statem3_seed2	1	--emit_members_cells --student_arch state_m

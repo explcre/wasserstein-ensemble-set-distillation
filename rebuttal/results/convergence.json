@@ -1,0 +1,233 @@
+{
+ "n_runs": 56,
+ "median_best_step": 188000.0,
+ "median_stop_step": 376500.0,
+ "median_tail": 200000.0,
+ "median_of_per_arm_median_best": 188000.0,
+ "runs": {
+  "base_s0": {
+   "best_step": 278000,
+   "stop_step": 428000
+  },
+  "base_s1": {
+   "best_step": 232000,
+   "stop_step": 432000
+  },
+  "base_s2": {
+   "best_step": 165000,
+   "stop_step": 365000
+  },
+  "base_s3": {
+   "best_step": 188000,
+   "stop_step": 388000
+  },
+  "base_s4": {
+   "best_step": 177000,
+   "stop_step": 329000
+  },
+  "mmddef_s0": {
+   "best_step": 232000,
+   "stop_step": 432000
+  },
+  "mmddef_s1": {
+   "best_step": 133000,
+   "stop_step": 333000
+  },
+  "mmddef_s2": {
+   "best_step": 156000,
+   "stop_step": 356000
+  },
+  "mmddef_s3": {
+   "best_step": 188000,
+   "stop_step": 336000
+  },
+  "mmddef_s4": {
+   "best_step": 171000,
+   "stop_step": 371000
+  },
+  "sinkhorn_s0": {
+   "best_step": 218000,
+   "stop_step": 302000
+  },
+  "sinkhorn_s1": {
+   "best_step": 192000,
+   "stop_step": 393000
+  },
+  "sinkhorn_s2": {
+   "best_step": 165000,
+   "stop_step": 365000
+  },
+  "sinkhorn_s3": {
+   "best_step": 188000,
+   "stop_step": 358000
+  },
+  "sinkhorn_s4": {
+   "best_step": 118000,
+   "stop_step": 419000
+  },
+  "mmdbw3_s0": {
+   "best_step": 314000,
+   "stop_step": 508000
+  },
+  "mmdbw3_s1": {
+   "best_step": 260000,
+   "stop_step": 460000
+  },
+  "mmdbw3_s2": {
+   "best_step": 134000,
+   "stop_step": 334000
+  },
+  "mmdbw3_s3": {
+   "best_step": 173000,
+   "stop_step": 373000
+  },
+  "mmdbw3_s4": {
+   "best_step": 125000,
+   "stop_step": 325000
+  },
+  "ccc03_s0": {
+   "best_step": 231000,
+   "stop_step": 448000
+  },
+  "ccc03_s1": {
+   "best_step": 192000,
+   "stop_step": 392000
+  },
+  "ccc03_s2": {
+   "best_step": 165000,
+   "stop_step": 334000
+  },
+  "ccc03_s3": {
+   "best_step": 158000,
+   "stop_step": 337000
+  },
+  "ccc03_s4": {
+   "best_step": 202000,
+   "stop_step": 371000
+  },
+  "ratio4_s0": {
+   "best_step": 357000,
+   "stop_step": 480000
+  },
+  "rb_s0": {
+   "best_step": 190000,
+   "stop_step": 369000
+  },
+  "cccCb05_s0": {
+   "best_step": 232000,
+   "stop_step": 432000
+  },
+  "ratio4_s1": {
+   "best_step": 232000,
+   "stop_step": 393000
+  },
+  "rb_s1": {
+   "best_step": 76000,
+   "stop_step": 287000
+  },
+  "cccCb05_s1": {
+   "best_step": 133000,
+   "stop_step": 333000
+  },
+  "ratio4_s2": {
+   "best_step": 156000,
+   "stop_step": 356000
+  },
+  "rb_s2": {
+   "best_step": 139000,
+   "stop_step": 333000
+  },
+  "cccCb05_s2": {
+   "best_step": 156000,
+   "stop_step": 356000
+  },
+  "calib_s0": {
+   "best_step": 247000,
+   "stop_step": 447000
+  },
+  "calib_s1": {
+   "best_step": 166000,
+   "stop_step": 395000
+  },
+  "calib_s2": {
+   "best_step": 253000,
+   "stop_step": 453000
+  },
+  "ratio4_s3": {
+   "best_step": 173000,
+   "stop_step": 374000
+  },
+  "rb_s3": {
+   "best_step": 95000,
+   "stop_step": 295000
+  },
+  "cccCb05_s3": {
+   "best_step": 135000,
+   "stop_step": 335000
+  },
+  "calib_s3": {
+   "best_step": 156000,
+   "stop_step": 324000
+  },
+  "ratio4_s4": {
+   "best_step": 263000,
+   "stop_step": 463000
+  },
+  "rb_s4": {
+   "best_step": 128000,
+   "stop_step": 328000
+  },
+  "cccCb05_s4": {
+   "best_step": 226000,
+   "stop_step": 463000
+  },
+  "calib_s4": {
+   "best_step": 281000,
+   "stop_step": 481000
+  },
+  "shapeC_s0": {
+   "best_step": 258000,
+   "stop_step": 402000
+  },
+  "shapeC_s1": {
+   "best_step": 132000,
+   "stop_step": 404000
+  },
+  "shapeC_s2": {
+   "best_step": 139000,
+   "stop_step": 369000
+  },
+  "shapeC_s3": {
+   "best_step": 179000,
+   "stop_step": 379000
+  },
+  "shapeC_s4": {
+   "best_step": 783000,
+   "stop_step": 1088000
+  },
+  "shapeS_s0": {
+   "best_step": 301000,
+   "stop_step": 417000
+  },
+  "shapeS_s1": {
+   "best_step": 312000,
+   "stop_step": 389000
+  },
+  "shapeS_s2": {
+   "best_step": 197000,
+   "stop_step": 398000
+  },
+  "shapeS_s3": {
+   "best_step": 304000,
+   "stop_step": 442000
+  },
+  "shapeS_s4": {
+   "best_step": 372000,
+   "stop_step": 572000
+  },
+  "anticollapse_s0": {
+   "best_step": 237000,
+   "stop_step": 307000
+  }
+ }
+}

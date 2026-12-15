@@ -1,0 +1,24 @@
+{
+ "n": [
+  200,
+  400,
+  600,
+  800,
+  1000
+ ],
+ "mean_deficit": [
+  0.1274645902228998,
+  0.12384524472954775,
+  0.12240521473892077,
+  0.12167015492087509,
+  0.12176275137170085
+ ],
+ "fit_c": 0.12003554284670107,
+ "fit_a": 1.4864445328851428,
+ "fit_gain_200_to_inf": 0.007432222664425714,
+ "observed_gain_200_to_1000": 0.005701838851198945,
+ "predicted_gain_200_to_1000_from_cap": 0.005763300612479042,
+ "cap_at_200_full": 0.007378057786864067,
+ "cap_at_200_projected": 0.007204125765598803,
+ "note": "Prop 3 requires fit_gain_200_to_inf <= cap_at_200_full; projected is the quadratic-order prediction of the same quantity"
+}

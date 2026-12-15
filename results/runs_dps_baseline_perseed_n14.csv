@@ -1,0 +1,25 @@
+# WKD-F (distilled_plus_wkdf) BASELINE, per seed, each scored on ITS OWN seed-derived eval control
+# block (the C1 hygiene requirement). The paper reports n=5 (0.8882 +- 0.0025) and quotes seeds 5-9 in a
+# caption; seeds 10-13 (dps_more2, EXP-15) appear in NO document as individual numbers.
+# SOURCE (raw, this box):
+#   seeds 0-4  : beyondw_full/distilled_plus_wkdf_seed{s}/celleval/distilled_plus_wkdf/agg_results.csv
+#   seeds 5-9  : _fix/dps_more_distilled_plus_wkdf_seed{s}/ce/agg_results.csv   (own-seed re-score, supersedes
+#                dps_more/.../celleval which was scored on block 0 and gave the withdrawn 0.8714 mean)
+#   seeds 10-13: dps_more2/distilled_plus_wkdf_seed{s}/celleval/distilled_plus_wkdf/agg_results.csv
+# Aggregates: n=5 mean 0.888235 sd 0.005660 se 0.002531 | n=10 mean 0.888569 sd 0.004511 se 0.001427
+#             n=14 mean 0.887541 sd 0.005567 se 0.001488
+seed,pearson_delta,source_family,in_any_document
+0,0.884682,beyondw_full,yes
+1,0.890182,beyondw_full,yes
+2,0.884283,beyondw_full,yes
+3,0.897365,beyondw_full,yes
+4,0.884661,beyondw_full,yes
+5,0.888390,_fix (own-seed rescore),yes (main.tex caption)
+6,0.884411,_fix (own-seed rescore),yes (main.tex caption)
+7,0.886596,_fix (own-seed rescore),yes (main.tex caption)
+8,0.893400,_fix (own-seed rescore),yes (main.tex caption)
+9,0.891716,_fix (own-seed rescore),yes (main.tex caption)
+10,0.876354,dps_more2,NO
+11,0.883817,dps_more2,NO
+12,0.884409,dps_more2,NO
+13,0.895310,dps_more2,NO

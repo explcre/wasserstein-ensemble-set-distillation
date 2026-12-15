@@ -1,0 +1,21 @@
+# DIRECT CONSTRUCTIVE EVIDENCE FOR (M1): the primary metric is a pure first-moment statistic.
+# Two synthetic predictors with a CORRECT per-gene mean but wildly different second moments both
+# score pearson_delta = EXACTLY 1.0, while every distributional statistic separates them by a mile:
+#   * mean_perfect    -> spread_ratio 0.0 (a degenerate point mass, zero within-cloud variance),
+#                        maximally DETECTABLE (C2ST AUC 0.99988, energy_excess 4.13, the WORST arm)
+#   * mean_diag_noise -> spread_ratio 0.993 (correctly dispersed),
+#                        essentially UNDETECTABLE (C2ST AUC 0.527, energy_excess -0.207)
+# => the metric assigns a perfect score to a prediction that a classifier separates almost perfectly.
+# This is the constructive complement to main.tex's duplication check (which shows only that adding
+# cells is a no-op). It shows the metric cannot see the second moment AT ALL.
+#
+# SOURCE: $SCD_REPO/experiments/results_k1/summary.json  (verified on disk)
+# Consumed by report/make_figs.py (-> report/figs/fig1_k1_state.pdf, used at report/report.tex:152).
+# PROTOCOL CAVEAT: Replogle RPE1, 150 held-out perturbations, d=2000 genes -- a DIFFERENT dataset
+# and cell line from the paper's Tahoe-100M C32. The point is a property of the METRIC, which is the
+# same functional in both, not a property of this dataset. State it as a metric demonstration.
+arm,description,pearson_delta,c2st_auc,energy_excess,spread_ratio,mean_l2,mmd_rbf
+mean_perfect,perfect per-gene mean with ZERO spread (degenerate point mass),1.0,0.99988,4.1318,0.0,5.48e-07,0.4593
+mean_diag_noise,perfect per-gene mean with matched diagonal noise,1.0,0.52727,-0.2070,0.9931,0.7580,0.01673
+STATE,the teacher's own prediction,0.41664,0.81362,0.57688,1.1695,2.7096,0.06196
+identity,control cells copied unchanged (null prediction),0.0,0.81349,1.88004,0.99960,4.1734,0.12933

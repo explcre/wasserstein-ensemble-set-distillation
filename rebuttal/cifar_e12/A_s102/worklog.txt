@@ -1,0 +1,2881 @@
+-------------------------
+epoch: 1
+lr: 0.05
+train_acc: 17.53
+train_loss: 30.99
+train_loss_ce: 3.44
+train_loss_kd: 27.55
+test_acc: 28.66
+test_acc_top5: 61.52
+test_loss: 2.77
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 2
+lr: 0.05
+train_acc: 37.03
+train_loss: 25.90
+train_loss_ce: 2.44
+train_loss_kd: 23.46
+test_acc: 38.26
+test_acc_top5: 70.84
+test_loss: 2.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 3
+lr: 0.05
+train_acc: 47.94
+train_loss: 23.07
+train_loss_ce: 1.97
+train_loss_kd: 21.09
+test_acc: 46.18
+test_acc_top5: 77.80
+test_loss: 2.02
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 4
+lr: 0.05
+train_acc: 53.75
+train_loss: 21.46
+train_loss_ce: 1.73
+train_loss_kd: 19.72
+test_acc: 49.29
+test_acc_top5: 79.37
+test_loss: 1.90
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 5
+lr: 0.05
+train_acc: 57.24
+train_loss: 20.50
+train_loss_ce: 1.59
+train_loss_kd: 18.91
+test_acc: 54.32
+test_acc_top5: 83.72
+test_loss: 1.68
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 6
+lr: 0.05
+train_acc: 59.76
+train_loss: 19.80
+train_loss_ce: 1.50
+train_loss_kd: 18.30
+test_acc: 54.45
+test_acc_top5: 83.67
+test_loss: 1.67
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 7
+lr: 0.05
+train_acc: 61.52
+train_loss: 19.31
+train_loss_ce: 1.43
+train_loss_kd: 17.88
+test_acc: 51.30
+test_acc_top5: 81.88
+test_loss: 1.82
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 8
+lr: 0.05
+train_acc: 62.68
+train_loss: 18.89
+train_loss_ce: 1.39
+train_loss_kd: 17.51
+test_acc: 54.33
+test_acc_top5: 83.71
+test_loss: 1.76
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 9
+lr: 0.05
+train_acc: 63.90
+train_loss: 18.59
+train_loss_ce: 1.35
+train_loss_kd: 17.24
+test_acc: 54.71
+test_acc_top5: 84.34
+test_loss: 1.69
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 10
+lr: 0.05
+train_acc: 64.62
+train_loss: 18.34
+train_loss_ce: 1.32
+train_loss_kd: 17.02
+test_acc: 54.93
+test_acc_top5: 83.60
+test_loss: 1.72
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 11
+lr: 0.05
+train_acc: 65.32
+train_loss: 18.18
+train_loss_ce: 1.30
+train_loss_kd: 16.88
+test_acc: 57.95
+test_acc_top5: 86.08
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 12
+lr: 0.05
+train_acc: 65.62
+train_loss: 18.01
+train_loss_ce: 1.28
+train_loss_kd: 16.73
+test_acc: 57.82
+test_acc_top5: 85.67
+test_loss: 1.53
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 13
+lr: 0.05
+train_acc: 66.16
+train_loss: 17.81
+train_loss_ce: 1.27
+train_loss_kd: 16.54
+test_acc: 57.15
+test_acc_top5: 85.86
+test_loss: 1.58
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 14
+lr: 0.05
+train_acc: 66.43
+train_loss: 17.68
+train_loss_ce: 1.26
+train_loss_kd: 16.42
+test_acc: 58.38
+test_acc_top5: 85.84
+test_loss: 1.56
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 15
+lr: 0.05
+train_acc: 66.83
+train_loss: 17.62
+train_loss_ce: 1.25
+train_loss_kd: 16.38
+test_acc: 58.91
+test_acc_top5: 85.90
+test_loss: 1.53
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 16
+lr: 0.05
+train_acc: 67.01
+train_loss: 17.49
+train_loss_ce: 1.24
+train_loss_kd: 16.25
+test_acc: 61.61
+test_acc_top5: 87.80
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 17
+lr: 0.05
+train_acc: 67.53
+train_loss: 17.39
+train_loss_ce: 1.23
+train_loss_kd: 16.16
+test_acc: 61.47
+test_acc_top5: 87.70
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 18
+lr: 0.05
+train_acc: 68.02
+train_loss: 17.32
+train_loss_ce: 1.21
+train_loss_kd: 16.10
+test_acc: 58.95
+test_acc_top5: 86.53
+test_loss: 1.49
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 19
+lr: 0.05
+train_acc: 67.77
+train_loss: 17.28
+train_loss_ce: 1.21
+train_loss_kd: 16.07
+test_acc: 56.63
+test_acc_top5: 84.76
+test_loss: 1.66
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 20
+lr: 0.05
+train_acc: 68.14
+train_loss: 17.19
+train_loss_ce: 1.21
+train_loss_kd: 15.99
+test_acc: 54.71
+test_acc_top5: 84.08
+test_loss: 1.70
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 21
+lr: 0.05
+train_acc: 68.10
+train_loss: 17.15
+train_loss_ce: 1.21
+train_loss_kd: 15.94
+test_acc: 57.63
+test_acc_top5: 85.92
+test_loss: 1.58
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 22
+lr: 0.05
+train_acc: 68.46
+train_loss: 17.13
+train_loss_ce: 1.20
+train_loss_kd: 15.93
+test_acc: 61.12
+test_acc_top5: 88.15
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 23
+lr: 0.05
+train_acc: 68.59
+train_loss: 17.04
+train_loss_ce: 1.20
+train_loss_kd: 15.84
+test_acc: 59.32
+test_acc_top5: 86.09
+test_loss: 1.53
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 24
+lr: 0.05
+train_acc: 68.58
+train_loss: 16.98
+train_loss_ce: 1.19
+train_loss_kd: 15.79
+test_acc: 59.47
+test_acc_top5: 86.14
+test_loss: 1.50
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 25
+lr: 0.05
+train_acc: 68.78
+train_loss: 16.95
+train_loss_ce: 1.19
+train_loss_kd: 15.76
+test_acc: 61.62
+test_acc_top5: 88.38
+test_loss: 1.40
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 26
+lr: 0.05
+train_acc: 68.77
+train_loss: 16.92
+train_loss_ce: 1.19
+train_loss_kd: 15.74
+test_acc: 59.70
+test_acc_top5: 86.73
+test_loss: 1.53
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 27
+lr: 0.05
+train_acc: 68.95
+train_loss: 16.88
+train_loss_ce: 1.18
+train_loss_kd: 15.70
+test_acc: 62.40
+test_acc_top5: 88.07
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 28
+lr: 0.05
+train_acc: 69.21
+train_loss: 16.80
+train_loss_ce: 1.18
+train_loss_kd: 15.63
+test_acc: 60.23
+test_acc_top5: 87.54
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 29
+lr: 0.05
+train_acc: 69.21
+train_loss: 16.80
+train_loss_ce: 1.18
+train_loss_kd: 15.62
+test_acc: 61.83
+test_acc_top5: 88.23
+test_loss: 1.39
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 30
+lr: 0.05
+train_acc: 69.21
+train_loss: 16.76
+train_loss_ce: 1.18
+train_loss_kd: 15.59
+test_acc: 60.48
+test_acc_top5: 87.95
+test_loss: 1.46
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 31
+lr: 0.05
+train_acc: 69.26
+train_loss: 16.74
+train_loss_ce: 1.17
+train_loss_kd: 15.57
+test_acc: 62.36
+test_acc_top5: 88.36
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 32
+lr: 0.05
+train_acc: 69.46
+train_loss: 16.70
+train_loss_ce: 1.17
+train_loss_kd: 15.53
+test_acc: 59.86
+test_acc_top5: 87.70
+test_loss: 1.46
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 33
+lr: 0.05
+train_acc: 69.72
+train_loss: 16.66
+train_loss_ce: 1.16
+train_loss_kd: 15.50
+test_acc: 62.30
+test_acc_top5: 88.60
+test_loss: 1.35
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 34
+lr: 0.05
+train_acc: 69.65
+train_loss: 16.63
+train_loss_ce: 1.16
+train_loss_kd: 15.47
+test_acc: 60.64
+test_acc_top5: 87.86
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 35
+lr: 0.05
+train_acc: 69.68
+train_loss: 16.65
+train_loss_ce: 1.16
+train_loss_kd: 15.49
+test_acc: 60.80
+test_acc_top5: 88.29
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 36
+lr: 0.05
+train_acc: 69.87
+train_loss: 16.61
+train_loss_ce: 1.16
+train_loss_kd: 15.45
+test_acc: 57.48
+test_acc_top5: 85.55
+test_loss: 1.62
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 37
+lr: 0.05
+train_acc: 69.64
+train_loss: 16.57
+train_loss_ce: 1.16
+train_loss_kd: 15.41
+test_acc: 62.42
+test_acc_top5: 88.53
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 38
+lr: 0.05
+train_acc: 70.05
+train_loss: 16.52
+train_loss_ce: 1.16
+train_loss_kd: 15.36
+test_acc: 61.02
+test_acc_top5: 86.99
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 39
+lr: 0.05
+train_acc: 69.75
+train_loss: 16.59
+train_loss_ce: 1.16
+train_loss_kd: 15.43
+test_acc: 62.80
+test_acc_top5: 88.77
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 40
+lr: 0.05
+train_acc: 69.94
+train_loss: 16.56
+train_loss_ce: 1.15
+train_loss_kd: 15.40
+test_acc: 60.71
+test_acc_top5: 87.34
+test_loss: 1.46
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 41
+lr: 0.05
+train_acc: 70.04
+train_loss: 16.47
+train_loss_ce: 1.15
+train_loss_kd: 15.32
+test_acc: 59.20
+test_acc_top5: 87.11
+test_loss: 1.51
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 42
+lr: 0.05
+train_acc: 70.08
+train_loss: 16.50
+train_loss_ce: 1.15
+train_loss_kd: 15.35
+test_acc: 59.33
+test_acc_top5: 86.67
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 43
+lr: 0.05
+train_acc: 69.76
+train_loss: 16.46
+train_loss_ce: 1.15
+train_loss_kd: 15.31
+test_acc: 62.88
+test_acc_top5: 89.49
+test_loss: 1.33
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 44
+lr: 0.05
+train_acc: 70.13
+train_loss: 16.43
+train_loss_ce: 1.14
+train_loss_kd: 15.29
+test_acc: 62.56
+test_acc_top5: 88.15
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 45
+lr: 0.05
+train_acc: 70.01
+train_loss: 16.45
+train_loss_ce: 1.14
+train_loss_kd: 15.30
+test_acc: 61.05
+test_acc_top5: 87.61
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 46
+lr: 0.05
+train_acc: 70.26
+train_loss: 16.41
+train_loss_ce: 1.14
+train_loss_kd: 15.27
+test_acc: 61.94
+test_acc_top5: 87.85
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 47
+lr: 0.05
+train_acc: 70.42
+train_loss: 16.41
+train_loss_ce: 1.14
+train_loss_kd: 15.27
+test_acc: 61.11
+test_acc_top5: 88.37
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 48
+lr: 0.05
+train_acc: 70.30
+train_loss: 16.41
+train_loss_ce: 1.14
+train_loss_kd: 15.27
+test_acc: 60.64
+test_acc_top5: 87.94
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 49
+lr: 0.05
+train_acc: 70.33
+train_loss: 16.38
+train_loss_ce: 1.14
+train_loss_kd: 15.24
+test_acc: 61.80
+test_acc_top5: 87.94
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 50
+lr: 0.05
+train_acc: 70.45
+train_loss: 16.35
+train_loss_ce: 1.13
+train_loss_kd: 15.22
+test_acc: 59.83
+test_acc_top5: 86.95
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 51
+lr: 0.05
+train_acc: 70.44
+train_loss: 16.36
+train_loss_ce: 1.14
+train_loss_kd: 15.23
+test_acc: 59.86
+test_acc_top5: 87.60
+test_loss: 1.48
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 52
+lr: 0.05
+train_acc: 70.46
+train_loss: 16.36
+train_loss_ce: 1.14
+train_loss_kd: 15.22
+test_acc: 61.58
+test_acc_top5: 88.05
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 53
+lr: 0.05
+train_acc: 70.41
+train_loss: 16.31
+train_loss_ce: 1.13
+train_loss_kd: 15.18
+test_acc: 58.08
+test_acc_top5: 87.08
+test_loss: 1.62
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 54
+lr: 0.05
+train_acc: 70.54
+train_loss: 16.31
+train_loss_ce: 1.13
+train_loss_kd: 15.18
+test_acc: 62.37
+test_acc_top5: 88.33
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 55
+lr: 0.05
+train_acc: 70.61
+train_loss: 16.32
+train_loss_ce: 1.13
+train_loss_kd: 15.19
+test_acc: 60.81
+test_acc_top5: 87.60
+test_loss: 1.47
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 56
+lr: 0.05
+train_acc: 70.62
+train_loss: 16.28
+train_loss_ce: 1.13
+train_loss_kd: 15.15
+test_acc: 60.93
+test_acc_top5: 86.89
+test_loss: 1.46
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 57
+lr: 0.05
+train_acc: 70.73
+train_loss: 16.29
+train_loss_ce: 1.13
+train_loss_kd: 15.17
+test_acc: 61.58
+test_acc_top5: 88.36
+test_loss: 1.40
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 58
+lr: 0.05
+train_acc: 70.45
+train_loss: 16.30
+train_loss_ce: 1.13
+train_loss_kd: 15.17
+test_acc: 61.97
+test_acc_top5: 87.74
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 59
+lr: 0.05
+train_acc: 70.79
+train_loss: 16.28
+train_loss_ce: 1.12
+train_loss_kd: 15.15
+test_acc: 60.79
+test_acc_top5: 87.70
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 60
+lr: 0.05
+train_acc: 70.72
+train_loss: 16.26
+train_loss_ce: 1.13
+train_loss_kd: 15.13
+test_acc: 60.80
+test_acc_top5: 87.93
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 61
+lr: 0.05
+train_acc: 70.84
+train_loss: 16.21
+train_loss_ce: 1.13
+train_loss_kd: 15.08
+test_acc: 59.86
+test_acc_top5: 87.85
+test_loss: 1.49
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 62
+lr: 0.05
+train_acc: 70.56
+train_loss: 16.20
+train_loss_ce: 1.12
+train_loss_kd: 15.07
+test_acc: 60.80
+test_acc_top5: 87.75
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 63
+lr: 0.05
+train_acc: 70.80
+train_loss: 16.23
+train_loss_ce: 1.12
+train_loss_kd: 15.10
+test_acc: 60.42
+test_acc_top5: 87.29
+test_loss: 1.47
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 64
+lr: 0.05
+train_acc: 70.69
+train_loss: 16.27
+train_loss_ce: 1.13
+train_loss_kd: 15.15
+test_acc: 61.30
+test_acc_top5: 87.42
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 65
+lr: 0.05
+train_acc: 70.75
+train_loss: 16.22
+train_loss_ce: 1.13
+train_loss_kd: 15.09
+test_acc: 63.26
+test_acc_top5: 88.63
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 66
+lr: 0.05
+train_acc: 70.85
+train_loss: 16.17
+train_loss_ce: 1.12
+train_loss_kd: 15.05
+test_acc: 65.04
+test_acc_top5: 89.73
+test_loss: 1.28
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 67
+lr: 0.05
+train_acc: 71.11
+train_loss: 16.15
+train_loss_ce: 1.12
+train_loss_kd: 15.03
+test_acc: 60.52
+test_acc_top5: 87.59
+test_loss: 1.47
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 68
+lr: 0.05
+train_acc: 70.99
+train_loss: 16.21
+train_loss_ce: 1.12
+train_loss_kd: 15.09
+test_acc: 60.59
+test_acc_top5: 87.81
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 69
+lr: 0.05
+train_acc: 70.94
+train_loss: 16.17
+train_loss_ce: 1.12
+train_loss_kd: 15.05
+test_acc: 61.60
+test_acc_top5: 87.35
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 70
+lr: 0.05
+train_acc: 70.84
+train_loss: 16.21
+train_loss_ce: 1.12
+train_loss_kd: 15.08
+test_acc: 60.60
+test_acc_top5: 87.09
+test_loss: 1.48
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 71
+lr: 0.05
+train_acc: 71.02
+train_loss: 16.18
+train_loss_ce: 1.12
+train_loss_kd: 15.07
+test_acc: 60.70
+test_acc_top5: 88.04
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 72
+lr: 0.05
+train_acc: 71.00
+train_loss: 16.14
+train_loss_ce: 1.12
+train_loss_kd: 15.03
+test_acc: 61.54
+test_acc_top5: 87.91
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 73
+lr: 0.05
+train_acc: 70.93
+train_loss: 16.11
+train_loss_ce: 1.12
+train_loss_kd: 15.00
+test_acc: 63.97
+test_acc_top5: 88.52
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 74
+lr: 0.05
+train_acc: 70.89
+train_loss: 16.13
+train_loss_ce: 1.11
+train_loss_kd: 15.02
+test_acc: 64.41
+test_acc_top5: 90.13
+test_loss: 1.30
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 75
+lr: 0.05
+train_acc: 71.08
+train_loss: 16.12
+train_loss_ce: 1.11
+train_loss_kd: 15.00
+test_acc: 62.04
+test_acc_top5: 88.44
+test_loss: 1.38
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 76
+lr: 0.05
+train_acc: 71.02
+train_loss: 16.15
+train_loss_ce: 1.12
+train_loss_kd: 15.04
+test_acc: 61.39
+test_acc_top5: 87.29
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 77
+lr: 0.05
+train_acc: 71.15
+train_loss: 16.12
+train_loss_ce: 1.11
+train_loss_kd: 15.00
+test_acc: 55.57
+test_acc_top5: 83.26
+test_loss: 1.70
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 78
+lr: 0.05
+train_acc: 71.19
+train_loss: 16.08
+train_loss_ce: 1.11
+train_loss_kd: 14.97
+test_acc: 60.82
+test_acc_top5: 87.30
+test_loss: 1.50
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 79
+lr: 0.05
+train_acc: 71.14
+train_loss: 16.07
+train_loss_ce: 1.11
+train_loss_kd: 14.96
+test_acc: 60.92
+test_acc_top5: 88.04
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 80
+lr: 0.05
+train_acc: 71.28
+train_loss: 16.10
+train_loss_ce: 1.11
+train_loss_kd: 15.00
+test_acc: 57.15
+test_acc_top5: 85.60
+test_loss: 1.61
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 81
+lr: 0.05
+train_acc: 71.15
+train_loss: 16.11
+train_loss_ce: 1.11
+train_loss_kd: 14.99
+test_acc: 59.36
+test_acc_top5: 85.21
+test_loss: 1.54
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 82
+lr: 0.05
+train_acc: 71.21
+train_loss: 16.07
+train_loss_ce: 1.11
+train_loss_kd: 14.96
+test_acc: 61.76
+test_acc_top5: 88.16
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 83
+lr: 0.05
+train_acc: 71.34
+train_loss: 16.08
+train_loss_ce: 1.10
+train_loss_kd: 14.97
+test_acc: 60.73
+test_acc_top5: 86.89
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 84
+lr: 0.05
+train_acc: 70.94
+train_loss: 16.16
+train_loss_ce: 1.12
+train_loss_kd: 15.05
+test_acc: 59.50
+test_acc_top5: 85.38
+test_loss: 1.54
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 85
+lr: 0.05
+train_acc: 71.25
+train_loss: 16.07
+train_loss_ce: 1.11
+train_loss_kd: 14.96
+test_acc: 60.69
+test_acc_top5: 86.40
+test_loss: 1.50
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 86
+lr: 0.05
+train_acc: 71.22
+train_loss: 16.08
+train_loss_ce: 1.11
+train_loss_kd: 14.97
+test_acc: 61.07
+test_acc_top5: 87.14
+test_loss: 1.48
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 87
+lr: 0.05
+train_acc: 71.34
+train_loss: 16.05
+train_loss_ce: 1.11
+train_loss_kd: 14.94
+test_acc: 59.73
+test_acc_top5: 86.28
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 88
+lr: 0.05
+train_acc: 71.31
+train_loss: 16.07
+train_loss_ce: 1.11
+train_loss_kd: 14.96
+test_acc: 59.22
+test_acc_top5: 86.92
+test_loss: 1.54
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 89
+lr: 0.05
+train_acc: 71.25
+train_loss: 16.07
+train_loss_ce: 1.11
+train_loss_kd: 14.96
+test_acc: 59.97
+test_acc_top5: 87.53
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 90
+lr: 0.05
+train_acc: 71.31
+train_loss: 16.04
+train_loss_ce: 1.11
+train_loss_kd: 14.94
+test_acc: 63.68
+test_acc_top5: 88.65
+test_loss: 1.35
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 91
+lr: 0.05
+train_acc: 71.26
+train_loss: 16.10
+train_loss_ce: 1.11
+train_loss_kd: 15.00
+test_acc: 63.84
+test_acc_top5: 88.93
+test_loss: 1.33
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 92
+lr: 0.05
+train_acc: 71.37
+train_loss: 16.06
+train_loss_ce: 1.11
+train_loss_kd: 14.95
+test_acc: 58.78
+test_acc_top5: 86.10
+test_loss: 1.55
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 93
+lr: 0.05
+train_acc: 71.20
+train_loss: 16.04
+train_loss_ce: 1.11
+train_loss_kd: 14.93
+test_acc: 61.23
+test_acc_top5: 87.69
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 94
+lr: 0.05
+train_acc: 71.42
+train_loss: 16.03
+train_loss_ce: 1.11
+train_loss_kd: 14.92
+test_acc: 64.04
+test_acc_top5: 89.37
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 95
+lr: 0.05
+train_acc: 71.31
+train_loss: 16.03
+train_loss_ce: 1.10
+train_loss_kd: 14.93
+test_acc: 62.37
+test_acc_top5: 88.27
+test_loss: 1.38
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 96
+lr: 0.05
+train_acc: 71.35
+train_loss: 15.99
+train_loss_ce: 1.10
+train_loss_kd: 14.89
+test_acc: 62.82
+test_acc_top5: 88.76
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 97
+lr: 0.05
+train_acc: 71.38
+train_loss: 16.04
+train_loss_ce: 1.11
+train_loss_kd: 14.93
+test_acc: 61.05
+test_acc_top5: 86.84
+test_loss: 1.48
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 98
+lr: 0.05
+train_acc: 71.21
+train_loss: 16.07
+train_loss_ce: 1.10
+train_loss_kd: 14.96
+test_acc: 63.73
+test_acc_top5: 89.49
+test_loss: 1.33
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 99
+lr: 0.05
+train_acc: 71.48
+train_loss: 16.03
+train_loss_ce: 1.10
+train_loss_kd: 14.93
+test_acc: 60.64
+test_acc_top5: 87.76
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 100
+lr: 0.05
+train_acc: 71.28
+train_loss: 16.02
+train_loss_ce: 1.10
+train_loss_kd: 14.92
+test_acc: 63.03
+test_acc_top5: 88.14
+test_loss: 1.38
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 101
+lr: 0.05
+train_acc: 71.77
+train_loss: 15.97
+train_loss_ce: 1.09
+train_loss_kd: 14.87
+test_acc: 63.05
+test_acc_top5: 88.59
+test_loss: 1.40
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 102
+lr: 0.05
+train_acc: 71.27
+train_loss: 16.04
+train_loss_ce: 1.10
+train_loss_kd: 14.94
+test_acc: 61.96
+test_acc_top5: 88.12
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 103
+lr: 0.05
+train_acc: 71.48
+train_loss: 16.01
+train_loss_ce: 1.10
+train_loss_kd: 14.91
+test_acc: 60.28
+test_acc_top5: 86.92
+test_loss: 1.51
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 104
+lr: 0.05
+train_acc: 71.38
+train_loss: 16.01
+train_loss_ce: 1.10
+train_loss_kd: 14.90
+test_acc: 63.95
+test_acc_top5: 88.57
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 105
+lr: 0.05
+train_acc: 71.65
+train_loss: 15.95
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 59.13
+test_acc_top5: 86.01
+test_loss: 1.55
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 106
+lr: 0.05
+train_acc: 71.28
+train_loss: 16.00
+train_loss_ce: 1.11
+train_loss_kd: 14.90
+test_acc: 63.03
+test_acc_top5: 88.48
+test_loss: 1.38
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 107
+lr: 0.05
+train_acc: 71.55
+train_loss: 16.01
+train_loss_ce: 1.10
+train_loss_kd: 14.91
+test_acc: 60.90
+test_acc_top5: 88.69
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 108
+lr: 0.05
+train_acc: 71.63
+train_loss: 15.99
+train_loss_ce: 1.10
+train_loss_kd: 14.89
+test_acc: 59.46
+test_acc_top5: 86.76
+test_loss: 1.50
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 109
+lr: 0.05
+train_acc: 71.42
+train_loss: 15.99
+train_loss_ce: 1.10
+train_loss_kd: 14.89
+test_acc: 63.74
+test_acc_top5: 88.96
+test_loss: 1.32
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 110
+lr: 0.05
+train_acc: 71.30
+train_loss: 15.97
+train_loss_ce: 1.10
+train_loss_kd: 14.87
+test_acc: 63.86
+test_acc_top5: 89.70
+test_loss: 1.32
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 111
+lr: 0.05
+train_acc: 71.41
+train_loss: 16.00
+train_loss_ce: 1.10
+train_loss_kd: 14.90
+test_acc: 60.42
+test_acc_top5: 87.18
+test_loss: 1.48
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 112
+lr: 0.05
+train_acc: 71.51
+train_loss: 15.97
+train_loss_ce: 1.10
+train_loss_kd: 14.87
+test_acc: 62.48
+test_acc_top5: 87.97
+test_loss: 1.39
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 113
+lr: 0.05
+train_acc: 71.76
+train_loss: 15.97
+train_loss_ce: 1.09
+train_loss_kd: 14.88
+test_acc: 62.33
+test_acc_top5: 87.68
+test_loss: 1.40
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 114
+lr: 0.05
+train_acc: 71.60
+train_loss: 15.95
+train_loss_ce: 1.10
+train_loss_kd: 14.85
+test_acc: 62.49
+test_acc_top5: 88.30
+test_loss: 1.38
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 115
+lr: 0.05
+train_acc: 71.44
+train_loss: 15.96
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 62.00
+test_acc_top5: 88.14
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 116
+lr: 0.05
+train_acc: 71.41
+train_loss: 15.96
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 62.25
+test_acc_top5: 87.37
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 117
+lr: 0.05
+train_acc: 71.43
+train_loss: 15.94
+train_loss_ce: 1.10
+train_loss_kd: 14.84
+test_acc: 61.57
+test_acc_top5: 86.94
+test_loss: 1.45
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 118
+lr: 0.05
+train_acc: 71.45
+train_loss: 15.95
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 62.58
+test_acc_top5: 87.66
+test_loss: 1.41
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 119
+lr: 0.05
+train_acc: 71.30
+train_loss: 15.92
+train_loss_ce: 1.10
+train_loss_kd: 14.82
+test_acc: 62.55
+test_acc_top5: 88.18
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 120
+lr: 0.05
+train_acc: 71.54
+train_loss: 15.94
+train_loss_ce: 1.09
+train_loss_kd: 14.85
+test_acc: 61.78
+test_acc_top5: 88.15
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 121
+lr: 0.05
+train_acc: 71.67
+train_loss: 15.95
+train_loss_ce: 1.09
+train_loss_kd: 14.86
+test_acc: 59.63
+test_acc_top5: 86.80
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 122
+lr: 0.05
+train_acc: 71.55
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.81
+test_acc: 64.53
+test_acc_top5: 89.25
+test_loss: 1.29
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 123
+lr: 0.05
+train_acc: 71.51
+train_loss: 15.94
+train_loss_ce: 1.10
+train_loss_kd: 14.84
+test_acc: 60.51
+test_acc_top5: 87.85
+test_loss: 1.49
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 124
+lr: 0.05
+train_acc: 71.47
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 63.87
+test_acc_top5: 89.04
+test_loss: 1.35
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 125
+lr: 0.05
+train_acc: 71.42
+train_loss: 15.93
+train_loss_ce: 1.10
+train_loss_kd: 14.83
+test_acc: 63.51
+test_acc_top5: 88.24
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 126
+lr: 0.05
+train_acc: 71.84
+train_loss: 15.89
+train_loss_ce: 1.09
+train_loss_kd: 14.80
+test_acc: 61.60
+test_acc_top5: 87.15
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 127
+lr: 0.05
+train_acc: 71.37
+train_loss: 15.98
+train_loss_ce: 1.10
+train_loss_kd: 14.88
+test_acc: 59.07
+test_acc_top5: 86.24
+test_loss: 1.53
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 128
+lr: 0.05
+train_acc: 71.55
+train_loss: 15.95
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 63.29
+test_acc_top5: 88.86
+test_loss: 1.35
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 129
+lr: 0.05
+train_acc: 71.68
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 57.28
+test_acc_top5: 84.33
+test_loss: 1.64
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 130
+lr: 0.05
+train_acc: 71.82
+train_loss: 15.92
+train_loss_ce: 1.09
+train_loss_kd: 14.83
+test_acc: 63.42
+test_acc_top5: 89.01
+test_loss: 1.33
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 131
+lr: 0.05
+train_acc: 71.57
+train_loss: 15.93
+train_loss_ce: 1.09
+train_loss_kd: 14.83
+test_acc: 62.87
+test_acc_top5: 88.94
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 132
+lr: 0.05
+train_acc: 71.68
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 62.60
+test_acc_top5: 88.48
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 133
+lr: 0.05
+train_acc: 71.69
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 57.62
+test_acc_top5: 85.38
+test_loss: 1.61
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 134
+lr: 0.05
+train_acc: 71.79
+train_loss: 15.87
+train_loss_ce: 1.09
+train_loss_kd: 14.78
+test_acc: 62.69
+test_acc_top5: 88.44
+test_loss: 1.39
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 135
+lr: 0.05
+train_acc: 71.82
+train_loss: 15.87
+train_loss_ce: 1.09
+train_loss_kd: 14.78
+test_acc: 59.25
+test_acc_top5: 85.86
+test_loss: 1.59
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 136
+lr: 0.05
+train_acc: 71.51
+train_loss: 15.92
+train_loss_ce: 1.10
+train_loss_kd: 14.83
+test_acc: 62.89
+test_acc_top5: 88.75
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 137
+lr: 0.05
+train_acc: 71.71
+train_loss: 15.96
+train_loss_ce: 1.10
+train_loss_kd: 14.86
+test_acc: 61.38
+test_acc_top5: 87.86
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 138
+lr: 0.05
+train_acc: 71.64
+train_loss: 15.94
+train_loss_ce: 1.09
+train_loss_kd: 14.84
+test_acc: 57.69
+test_acc_top5: 85.83
+test_loss: 1.71
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 139
+lr: 0.05
+train_acc: 71.75
+train_loss: 15.89
+train_loss_ce: 1.09
+train_loss_kd: 14.79
+test_acc: 62.03
+test_acc_top5: 88.19
+test_loss: 1.42
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 140
+lr: 0.05
+train_acc: 71.72
+train_loss: 15.90
+train_loss_ce: 1.10
+train_loss_kd: 14.81
+test_acc: 63.51
+test_acc_top5: 88.83
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 141
+lr: 0.05
+train_acc: 71.60
+train_loss: 15.92
+train_loss_ce: 1.09
+train_loss_kd: 14.84
+test_acc: 61.54
+test_acc_top5: 87.68
+test_loss: 1.43
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 142
+lr: 0.05
+train_acc: 71.77
+train_loss: 15.89
+train_loss_ce: 1.09
+train_loss_kd: 14.80
+test_acc: 64.14
+test_acc_top5: 89.17
+test_loss: 1.34
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 143
+lr: 0.05
+train_acc: 71.95
+train_loss: 15.90
+train_loss_ce: 1.09
+train_loss_kd: 14.81
+test_acc: 62.70
+test_acc_top5: 89.12
+test_loss: 1.36
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 144
+lr: 0.05
+train_acc: 71.60
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 60.67
+test_acc_top5: 86.84
+test_loss: 1.52
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 145
+lr: 0.05
+train_acc: 71.80
+train_loss: 15.87
+train_loss_ce: 1.09
+train_loss_kd: 14.78
+test_acc: 62.87
+test_acc_top5: 89.35
+test_loss: 1.35
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 146
+lr: 0.05
+train_acc: 71.97
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 61.87
+test_acc_top5: 88.11
+test_loss: 1.44
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 147
+lr: 0.05
+train_acc: 71.76
+train_loss: 15.92
+train_loss_ce: 1.09
+train_loss_kd: 14.83
+test_acc: 57.81
+test_acc_top5: 85.32
+test_loss: 1.66
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 148
+lr: 0.05
+train_acc: 71.75
+train_loss: 15.86
+train_loss_ce: 1.09
+train_loss_kd: 14.77
+test_acc: 64.63
+test_acc_top5: 89.50
+test_loss: 1.29
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 149
+lr: 0.05
+train_acc: 71.72
+train_loss: 15.91
+train_loss_ce: 1.09
+train_loss_kd: 14.82
+test_acc: 62.80
+test_acc_top5: 89.05
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 150
+lr: 0.05
+train_acc: 71.91
+train_loss: 15.89
+train_loss_ce: 1.09
+train_loss_kd: 14.80
+test_acc: 63.36
+test_acc_top5: 88.46
+test_loss: 1.37
+current lr: 0.05
+-------------------------
+-------------------------
+epoch: 151
+lr: 0.01
+train_acc: 79.12
+train_loss: 13.20
+train_loss_ce: 0.85
+train_loss_kd: 12.34
+test_acc: 73.72
+test_acc_top5: 93.05
+test_loss: 0.96
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 152
+lr: 0.01
+train_acc: 80.87
+train_loss: 12.49
+train_loss_ce: 0.79
+train_loss_kd: 11.70
+test_acc: 73.98
+test_acc_top5: 93.56
+test_loss: 0.94
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 153
+lr: 0.01
+train_acc: 81.52
+train_loss: 12.24
+train_loss_ce: 0.77
+train_loss_kd: 11.47
+test_acc: 74.06
+test_acc_top5: 93.48
+test_loss: 0.95
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 154
+lr: 0.01
+train_acc: 81.96
+train_loss: 12.04
+train_loss_ce: 0.75
+train_loss_kd: 11.29
+test_acc: 74.29
+test_acc_top5: 93.68
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 155
+lr: 0.01
+train_acc: 82.42
+train_loss: 11.87
+train_loss_ce: 0.74
+train_loss_kd: 11.13
+test_acc: 74.34
+test_acc_top5: 93.53
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 156
+lr: 0.01
+train_acc: 82.65
+train_loss: 11.74
+train_loss_ce: 0.73
+train_loss_kd: 11.01
+test_acc: 74.92
+test_acc_top5: 93.82
+test_loss: 0.91
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 157
+lr: 0.01
+train_acc: 82.84
+train_loss: 11.61
+train_loss_ce: 0.72
+train_loss_kd: 10.90
+test_acc: 74.28
+test_acc_top5: 93.84
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 158
+lr: 0.01
+train_acc: 83.43
+train_loss: 11.50
+train_loss_ce: 0.71
+train_loss_kd: 10.79
+test_acc: 74.52
+test_acc_top5: 93.64
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 159
+lr: 0.01
+train_acc: 83.46
+train_loss: 11.37
+train_loss_ce: 0.70
+train_loss_kd: 10.66
+test_acc: 74.47
+test_acc_top5: 93.61
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 160
+lr: 0.01
+train_acc: 83.61
+train_loss: 11.25
+train_loss_ce: 0.70
+train_loss_kd: 10.55
+test_acc: 74.66
+test_acc_top5: 93.66
+test_loss: 0.91
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 161
+lr: 0.01
+train_acc: 83.74
+train_loss: 11.13
+train_loss_ce: 0.69
+train_loss_kd: 10.43
+test_acc: 74.56
+test_acc_top5: 93.67
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 162
+lr: 0.01
+train_acc: 83.67
+train_loss: 11.07
+train_loss_ce: 0.69
+train_loss_kd: 10.37
+test_acc: 74.64
+test_acc_top5: 93.59
+test_loss: 0.91
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 163
+lr: 0.01
+train_acc: 83.82
+train_loss: 10.93
+train_loss_ce: 0.69
+train_loss_kd: 10.24
+test_acc: 74.56
+test_acc_top5: 93.82
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 164
+lr: 0.01
+train_acc: 83.93
+train_loss: 10.84
+train_loss_ce: 0.68
+train_loss_kd: 10.16
+test_acc: 74.64
+test_acc_top5: 93.60
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 165
+lr: 0.01
+train_acc: 84.20
+train_loss: 10.71
+train_loss_ce: 0.68
+train_loss_kd: 10.04
+test_acc: 73.92
+test_acc_top5: 93.36
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 166
+lr: 0.01
+train_acc: 84.08
+train_loss: 10.58
+train_loss_ce: 0.68
+train_loss_kd: 9.90
+test_acc: 74.66
+test_acc_top5: 93.71
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 167
+lr: 0.01
+train_acc: 84.31
+train_loss: 10.47
+train_loss_ce: 0.67
+train_loss_kd: 9.80
+test_acc: 74.30
+test_acc_top5: 93.55
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 168
+lr: 0.01
+train_acc: 84.49
+train_loss: 10.30
+train_loss_ce: 0.67
+train_loss_kd: 9.64
+test_acc: 74.38
+test_acc_top5: 93.52
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 169
+lr: 0.01
+train_acc: 84.58
+train_loss: 10.20
+train_loss_ce: 0.66
+train_loss_kd: 9.54
+test_acc: 74.72
+test_acc_top5: 93.49
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 170
+lr: 0.01
+train_acc: 84.53
+train_loss: 10.05
+train_loss_ce: 0.66
+train_loss_kd: 9.40
+test_acc: 73.90
+test_acc_top5: 93.46
+test_loss: 0.94
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 171
+lr: 0.01
+train_acc: 84.69
+train_loss: 9.91
+train_loss_ce: 0.66
+train_loss_kd: 9.25
+test_acc: 74.37
+test_acc_top5: 93.77
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 172
+lr: 0.01
+train_acc: 84.62
+train_loss: 9.79
+train_loss_ce: 0.65
+train_loss_kd: 9.14
+test_acc: 74.68
+test_acc_top5: 93.67
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 173
+lr: 0.01
+train_acc: 84.85
+train_loss: 9.64
+train_loss_ce: 0.65
+train_loss_kd: 9.00
+test_acc: 74.76
+test_acc_top5: 93.82
+test_loss: 0.92
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 174
+lr: 0.01
+train_acc: 84.90
+train_loss: 9.51
+train_loss_ce: 0.64
+train_loss_kd: 8.86
+test_acc: 74.25
+test_acc_top5: 93.63
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 175
+lr: 0.01
+train_acc: 84.89
+train_loss: 9.34
+train_loss_ce: 0.64
+train_loss_kd: 8.69
+test_acc: 73.97
+test_acc_top5: 93.53
+test_loss: 0.94
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 176
+lr: 0.01
+train_acc: 84.97
+train_loss: 9.20
+train_loss_ce: 0.64
+train_loss_kd: 8.56
+test_acc: 74.38
+test_acc_top5: 93.40
+test_loss: 0.94
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 177
+lr: 0.01
+train_acc: 85.03
+train_loss: 9.03
+train_loss_ce: 0.64
+train_loss_kd: 8.39
+test_acc: 74.40
+test_acc_top5: 93.64
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 178
+lr: 0.01
+train_acc: 85.00
+train_loss: 8.87
+train_loss_ce: 0.63
+train_loss_kd: 8.24
+test_acc: 74.38
+test_acc_top5: 93.30
+test_loss: 0.93
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 179
+lr: 0.01
+train_acc: 84.95
+train_loss: 8.73
+train_loss_ce: 0.63
+train_loss_kd: 8.10
+test_acc: 73.94
+test_acc_top5: 93.28
+test_loss: 0.95
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 180
+lr: 0.01
+train_acc: 85.06
+train_loss: 8.54
+train_loss_ce: 0.63
+train_loss_kd: 7.91
+test_acc: 73.55
+test_acc_top5: 93.54
+test_loss: 0.94
+current lr: 0.01
+-------------------------
+-------------------------
+epoch: 181
+lr: 0.00
+train_acc: 86.99
+train_loss: 7.82
+train_loss_ce: 0.57
+train_loss_kd: 7.25
+test_acc: 75.79
+test_acc_top5: 94.06
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 182
+lr: 0.00
+train_acc: 87.71
+train_loss: 7.51
+train_loss_ce: 0.56
+train_loss_kd: 6.95
+test_acc: 75.65
+test_acc_top5: 94.11
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 183
+lr: 0.00
+train_acc: 87.69
+train_loss: 7.34
+train_loss_ce: 0.55
+train_loss_kd: 6.79
+test_acc: 75.95
+test_acc_top5: 94.30
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 184
+lr: 0.00
+train_acc: 87.63
+train_loss: 7.16
+train_loss_ce: 0.55
+train_loss_kd: 6.62
+test_acc: 76.10
+test_acc_top5: 94.25
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 185
+lr: 0.00
+train_acc: 88.00
+train_loss: 6.97
+train_loss_ce: 0.54
+train_loss_kd: 6.42
+test_acc: 75.91
+test_acc_top5: 94.23
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 186
+lr: 0.00
+train_acc: 88.03
+train_loss: 6.81
+train_loss_ce: 0.54
+train_loss_kd: 6.27
+test_acc: 75.90
+test_acc_top5: 94.34
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 187
+lr: 0.00
+train_acc: 87.89
+train_loss: 6.61
+train_loss_ce: 0.54
+train_loss_kd: 6.07
+test_acc: 75.86
+test_acc_top5: 94.13
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 188
+lr: 0.00
+train_acc: 87.94
+train_loss: 6.46
+train_loss_ce: 0.54
+train_loss_kd: 5.93
+test_acc: 76.04
+test_acc_top5: 94.10
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 189
+lr: 0.00
+train_acc: 88.15
+train_loss: 6.29
+train_loss_ce: 0.53
+train_loss_kd: 5.75
+test_acc: 75.86
+test_acc_top5: 94.15
+test_loss: 0.87
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 190
+lr: 0.00
+train_acc: 88.17
+train_loss: 6.11
+train_loss_ce: 0.53
+train_loss_kd: 5.58
+test_acc: 76.03
+test_acc_top5: 94.09
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 191
+lr: 0.00
+train_acc: 88.17
+train_loss: 5.94
+train_loss_ce: 0.53
+train_loss_kd: 5.41
+test_acc: 75.98
+test_acc_top5: 94.25
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 192
+lr: 0.00
+train_acc: 88.25
+train_loss: 5.77
+train_loss_ce: 0.52
+train_loss_kd: 5.24
+test_acc: 76.01
+test_acc_top5: 94.16
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 193
+lr: 0.00
+train_acc: 88.27
+train_loss: 5.59
+train_loss_ce: 0.52
+train_loss_kd: 5.07
+test_acc: 76.07
+test_acc_top5: 94.16
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 194
+lr: 0.00
+train_acc: 88.43
+train_loss: 5.41
+train_loss_ce: 0.52
+train_loss_kd: 4.90
+test_acc: 76.15
+test_acc_top5: 94.09
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 195
+lr: 0.00
+train_acc: 88.34
+train_loss: 5.24
+train_loss_ce: 0.52
+train_loss_kd: 4.73
+test_acc: 75.99
+test_acc_top5: 94.03
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 196
+lr: 0.00
+train_acc: 88.35
+train_loss: 5.08
+train_loss_ce: 0.51
+train_loss_kd: 4.57
+test_acc: 75.93
+test_acc_top5: 93.99
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 197
+lr: 0.00
+train_acc: 88.41
+train_loss: 4.91
+train_loss_ce: 0.51
+train_loss_kd: 4.40
+test_acc: 76.18
+test_acc_top5: 94.16
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 198
+lr: 0.00
+train_acc: 88.69
+train_loss: 4.74
+train_loss_ce: 0.50
+train_loss_kd: 4.23
+test_acc: 76.10
+test_acc_top5: 94.12
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 199
+lr: 0.00
+train_acc: 88.48
+train_loss: 4.57
+train_loss_ce: 0.50
+train_loss_kd: 4.06
+test_acc: 76.06
+test_acc_top5: 94.23
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 200
+lr: 0.00
+train_acc: 88.53
+train_loss: 4.40
+train_loss_ce: 0.50
+train_loss_kd: 3.90
+test_acc: 75.97
+test_acc_top5: 94.19
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 201
+lr: 0.00
+train_acc: 88.59
+train_loss: 4.23
+train_loss_ce: 0.50
+train_loss_kd: 3.73
+test_acc: 76.07
+test_acc_top5: 94.35
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 202
+lr: 0.00
+train_acc: 88.57
+train_loss: 4.06
+train_loss_ce: 0.50
+train_loss_kd: 3.57
+test_acc: 75.88
+test_acc_top5: 94.17
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 203
+lr: 0.00
+train_acc: 88.48
+train_loss: 3.92
+train_loss_ce: 0.49
+train_loss_kd: 3.42
+test_acc: 76.03
+test_acc_top5: 94.11
+test_loss: 0.86
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 204
+lr: 0.00
+train_acc: 88.75
+train_loss: 3.75
+train_loss_ce: 0.49
+train_loss_kd: 3.26
+test_acc: 76.10
+test_acc_top5: 94.15
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 205
+lr: 0.00
+train_acc: 89.00
+train_loss: 3.59
+train_loss_ce: 0.48
+train_loss_kd: 3.11
+test_acc: 76.17
+test_acc_top5: 94.10
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 206
+lr: 0.00
+train_acc: 88.88
+train_loss: 3.44
+train_loss_ce: 0.48
+train_loss_kd: 2.95
+test_acc: 76.23
+test_acc_top5: 94.31
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 207
+lr: 0.00
+train_acc: 88.79
+train_loss: 3.28
+train_loss_ce: 0.48
+train_loss_kd: 2.80
+test_acc: 76.06
+test_acc_top5: 94.26
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 208
+lr: 0.00
+train_acc: 88.85
+train_loss: 3.13
+train_loss_ce: 0.48
+train_loss_kd: 2.65
+test_acc: 76.22
+test_acc_top5: 94.20
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 209
+lr: 0.00
+train_acc: 88.98
+train_loss: 2.98
+train_loss_ce: 0.47
+train_loss_kd: 2.51
+test_acc: 76.15
+test_acc_top5: 94.08
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 210
+lr: 0.00
+train_acc: 88.98
+train_loss: 2.83
+train_loss_ce: 0.47
+train_loss_kd: 2.36
+test_acc: 76.18
+test_acc_top5: 94.28
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 211
+lr: 0.00
+train_acc: 89.26
+train_loss: 2.68
+train_loss_ce: 0.46
+train_loss_kd: 2.22
+test_acc: 76.29
+test_acc_top5: 94.16
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 212
+lr: 0.00
+train_acc: 89.17
+train_loss: 2.54
+train_loss_ce: 0.46
+train_loss_kd: 2.08
+test_acc: 76.23
+test_acc_top5: 94.18
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 213
+lr: 0.00
+train_acc: 89.12
+train_loss: 2.40
+train_loss_ce: 0.46
+train_loss_kd: 1.94
+test_acc: 76.21
+test_acc_top5: 94.29
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 214
+lr: 0.00
+train_acc: 89.23
+train_loss: 2.26
+train_loss_ce: 0.46
+train_loss_kd: 1.81
+test_acc: 76.00
+test_acc_top5: 94.20
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 215
+lr: 0.00
+train_acc: 89.29
+train_loss: 2.13
+train_loss_ce: 0.45
+train_loss_kd: 1.68
+test_acc: 76.06
+test_acc_top5: 94.15
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 216
+lr: 0.00
+train_acc: 89.22
+train_loss: 2.01
+train_loss_ce: 0.45
+train_loss_kd: 1.56
+test_acc: 76.30
+test_acc_top5: 94.26
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 217
+lr: 0.00
+train_acc: 89.22
+train_loss: 1.89
+train_loss_ce: 0.45
+train_loss_kd: 1.44
+test_acc: 76.37
+test_acc_top5: 94.37
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 218
+lr: 0.00
+train_acc: 89.17
+train_loss: 1.78
+train_loss_ce: 0.45
+train_loss_kd: 1.33
+test_acc: 76.22
+test_acc_top5: 94.27
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 219
+lr: 0.00
+train_acc: 89.26
+train_loss: 1.66
+train_loss_ce: 0.45
+train_loss_kd: 1.22
+test_acc: 76.22
+test_acc_top5: 94.12
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 220
+lr: 0.00
+train_acc: 89.38
+train_loss: 1.55
+train_loss_ce: 0.45
+train_loss_kd: 1.11
+test_acc: 76.48
+test_acc_top5: 94.32
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 221
+lr: 0.00
+train_acc: 89.35
+train_loss: 1.46
+train_loss_ce: 0.45
+train_loss_kd: 1.01
+test_acc: 76.42
+test_acc_top5: 94.29
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 222
+lr: 0.00
+train_acc: 89.24
+train_loss: 1.35
+train_loss_ce: 0.44
+train_loss_kd: 0.91
+test_acc: 76.27
+test_acc_top5: 94.32
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 223
+lr: 0.00
+train_acc: 89.26
+train_loss: 1.25
+train_loss_ce: 0.44
+train_loss_kd: 0.81
+test_acc: 76.25
+test_acc_top5: 94.28
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 224
+lr: 0.00
+train_acc: 89.28
+train_loss: 1.17
+train_loss_ce: 0.44
+train_loss_kd: 0.72
+test_acc: 76.30
+test_acc_top5: 94.28
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 225
+lr: 0.00
+train_acc: 89.26
+train_loss: 1.08
+train_loss_ce: 0.44
+train_loss_kd: 0.64
+test_acc: 76.16
+test_acc_top5: 94.30
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 226
+lr: 0.00
+train_acc: 89.29
+train_loss: 0.99
+train_loss_ce: 0.44
+train_loss_kd: 0.56
+test_acc: 76.22
+test_acc_top5: 94.29
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 227
+lr: 0.00
+train_acc: 89.26
+train_loss: 0.92
+train_loss_ce: 0.44
+train_loss_kd: 0.48
+test_acc: 76.35
+test_acc_top5: 94.24
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 228
+lr: 0.00
+train_acc: 89.27
+train_loss: 0.85
+train_loss_ce: 0.43
+train_loss_kd: 0.42
+test_acc: 76.31
+test_acc_top5: 94.19
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 229
+lr: 0.00
+train_acc: 89.50
+train_loss: 0.78
+train_loss_ce: 0.43
+train_loss_kd: 0.35
+test_acc: 76.24
+test_acc_top5: 94.33
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 230
+lr: 0.00
+train_acc: 89.38
+train_loss: 0.72
+train_loss_ce: 0.43
+train_loss_kd: 0.29
+test_acc: 76.43
+test_acc_top5: 94.15
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 231
+lr: 0.00
+train_acc: 89.31
+train_loss: 0.67
+train_loss_ce: 0.43
+train_loss_kd: 0.24
+test_acc: 76.35
+test_acc_top5: 94.40
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 232
+lr: 0.00
+train_acc: 89.27
+train_loss: 0.61
+train_loss_ce: 0.43
+train_loss_kd: 0.19
+test_acc: 76.29
+test_acc_top5: 94.22
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 233
+lr: 0.00
+train_acc: 89.47
+train_loss: 0.57
+train_loss_ce: 0.42
+train_loss_kd: 0.14
+test_acc: 76.29
+test_acc_top5: 94.38
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 234
+lr: 0.00
+train_acc: 89.33
+train_loss: 0.53
+train_loss_ce: 0.42
+train_loss_kd: 0.11
+test_acc: 76.50
+test_acc_top5: 94.31
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 235
+lr: 0.00
+train_acc: 89.52
+train_loss: 0.49
+train_loss_ce: 0.42
+train_loss_kd: 0.07
+test_acc: 76.33
+test_acc_top5: 94.29
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 236
+lr: 0.00
+train_acc: 89.34
+train_loss: 0.46
+train_loss_ce: 0.42
+train_loss_kd: 0.05
+test_acc: 76.40
+test_acc_top5: 94.36
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 237
+lr: 0.00
+train_acc: 89.38
+train_loss: 0.44
+train_loss_ce: 0.42
+train_loss_kd: 0.03
+test_acc: 76.48
+test_acc_top5: 94.17
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 238
+lr: 0.00
+train_acc: 89.54
+train_loss: 0.42
+train_loss_ce: 0.41
+train_loss_kd: 0.01
+test_acc: 76.40
+test_acc_top5: 94.32
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 239
+lr: 0.00
+train_acc: 89.46
+train_loss: 0.42
+train_loss_ce: 0.41
+train_loss_kd: 0.00
+test_acc: 76.20
+test_acc_top5: 94.41
+test_loss: 0.85
+current lr: 0.00
+-------------------------
+-------------------------
+epoch: 240
+lr: 0.00
+train_acc: 89.46
+train_loss: 0.41
+train_loss_ce: 0.41
+train_loss_kd: 0.00
+test_acc: 76.39
+test_acc_top5: 94.40
+test_loss: 0.84
+current lr: 0.00
+-------------------------
+best_acc	76.50

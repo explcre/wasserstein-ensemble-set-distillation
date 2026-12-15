@@ -1,0 +1,40 @@
+# The OPTIMIZER / generalization axis -- a third axis paper/main.tex never reports (it mentions
+# only "SWA measured +0.009"). It answers the question "did you try sharpness-aware
+# minimization, SWA, EMA, mixup, IRM, or a flow-matching student instead of an ensemble?"
+# SOURCES (branch b200-agent, EXPERIMENTS.md):
+#   §genfrontier-SCREEN-RESULT      line 16163-16169   (80k screen, n=3, paired vs dps)
+#   §genfrontier-FISHERSAM-FULL     line 16231-16237   (500k trained-to-full, n=4, paired)
+#   §genfamily-SCREEN-RESULT        line 16334-16336   (80k screen, n=3, paired vs dps)
+#   §mixup-SCREEN-RESULT            line 16156-16159   (80k screen, n=3, paired vs dps)
+#   §crossfield-SCREEN-RESULT       line 16347-16356   (80k screen, n=3, paired vs dps)
+# CAVEAT 1: rows marked stage=screen are 80k ALLOW_SHORT screens, NOT converged. The campaign records
+# FOUR cases of a screen edge evaporating at 500k (fusion, laplacian, Fisher-SAM, huber), so screen rows
+# may only be quoted as screens. The one row that IS converged is fishersam_full.
+#
+# CAVEAT 2 (LOAD-BEARING -- the campaign disowns its own big losers as evidence).
+# report/RESULTS_wkdf_campaign.md:167-174 states verbatim:
+#   "the CATASTROPHIC losers (VICReg -0.13, RKD -0.12, CRD -0.19, flow -0.27) are so far below WKD-F that
+#    they likely reflect the added term DESTABILIZING training / incompatibility with a first-moment metric
+#    -- NOT a definitive 'this method fails' claim. The ROBUST, load-bearing claim is 'no fair method BEATS
+#    WKD-F'. For the paper: report losers as 'did not beat / destabilized', and if any per-method claim is
+#    made strongly, verify that arm against its official repo first. The TIES (near 0: Fisher-SAM,
+#    feature-align, huber, corr-teacher, DG, SWA/ASAM/GSAM) are robust to small impl differences."
+# ==> NEVER write "VICReg/RKD/CRD/flow-matching fails at set-valued distillation". Write "did not beat the
+#     baseline; the large negatives are likely training destabilization, not a verdict on the method."
+#     These arms were implemented from the papers' formulas, NOT copied from the official repos.
+arm,mechanism,venue,stage,steps,paired_delta,n,verdict
+fishersam_full,Fisher-preconditioned SAM (converged),Kim ICML'22,full,500k,+0.0021,4,TIE (se 0.0038; CI includes 0)
+fishersam_screen,Fisher-preconditioned SAM,Kim ICML'22,screen,80k,+0.0341,3,screen-positive; DID NOT SURVIVE to 500k
+swa,stochastic weight averaging (frac 0.5),Izmailov UAI'18,screen,80k,+0.0091,3,modest positive at screen only
+sam,sharpness-aware minimization (Euclidean),Foret ICLR'21,screen,80k,-0.0140,3,unstable (one seed collapsed -0.097)
+fishersam_swa_stack,Fisher-SAM ascent stacked with SWA tail,Kim'22 + Izmailov'18,screen,80k,+0.0322,3,screen-positive; full n=5 crashed on infra
+gsam,surrogate-gap SAM,Zhuang ICLR'22,screen,80k,+0.0086,3,screen only
+asam,adaptive scale-invariant SAM,Kwon ICML'21,screen,80k,+0.0077,3,screen only
+rdrop,stochastic-consistency regularization,Liang NeurIPS'21,screen,80k,-0.0168,3,loses
+std,logit standardization / metric-shaped mean leg,Sun CVPR'24,screen,80k,-0.0973,3,loses badly
+rkd,relational gene-distance structure,Park CVPR'19,screen,80k,-0.1235,3,loses badly
+vicreg,variance+covariance decorrelation,Bardes ICLR'22,screen,80k,-0.1305,3,loses badly
+crd,contrastive InfoNCE over train perturbations,Tian ICLR'20,screen,80k,-0.1894,3,loses badly
+pert_mixup,vicinal perturbation mixup (best of 6 configs),Zhang ICLR'18,screen,80k,+0.0010,3,tie; full n=5 skipped
+dg_irm,IRMv1 inter-perturbation invariance penalty (best of 3 lambdas),Arjovsky'19,screen,80k,+0.0085,3,tie (seeds +0.037/+0.003/-0.014)
+flow_matching,generative velocity-field student,Lipman ICLR'23,screen,80k,-0.27,3,CATASTROPHIC (0.60-0.62 vs 0.886)

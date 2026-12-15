@@ -1,0 +1,50 @@
+# §6gz-combined THE COMBINED ARM -- WKD-F's diagonal-Gaussian moment legs PLUS the shape residual they discard.
+#
+#   L = CE  +  0.08 * (4 * MSE(per-channel mean) + MSE(per-channel std))  +  52.4 * SW^2(centred clouds)
+#       \__/    \_________________ the OFFICIAL WKD-F feature loss __________/    \_ what it cannot express _/
+#
+# THE CLAIM (derived in design/combined_wkdf_shape.md 1): along any projection direction the 1-D squared
+# 2-Wasserstein splits EXACTLY into (dmean)^2 + (dstd)^2 + a quantile-SHAPE residual. WKD-F models the cloud as a
+# DIAGONAL GAUSSIAN and therefore fits the first two terms and structurally discards the third. The sliced-
+# Wasserstein leg is that third term. This arm is therefore not an ad-hoc sum of two losses: it is one model of
+# the feature cloud with its truncation completed.
+#
+# EXACT REDUCTIONS, both pinned by executed tests (image_kd/tests/test_combined_wkdf_shape.py):
+#   SHAPE_WEIGHT -> 0  gives byte-identically `res32x4_res8x4_wkdf.yaml`  (parent 1)
+#   WKDF_WEIGHT  -> 0  gives byte-identically `res32x4_res8x4_shape.yaml` (parent 2)
+# so the combined arm cannot be winning because of some third difference: it differs from each parent by exactly
+# one weight. Both parents run in the same sweep, and WKD-F's PUBLISHED number at this pair (76.77 +- 0.26) comes
+# from THEIR repo, THEIR config (ARM=wkdf), never from this shim.
+#
+# WEIGHTS: WKD-F's are theirs, untouched. The shape weight is calibrated ONCE, not swept -- see
+# `res32x4_res8x4_shape.yaml` for the measurement and the pre-registered 1 : 4 shape : moment rule.
+EXPERIMENT:
+  NAME: ""
+  TAG: "combined-wkdfshape,res32x4,res8x4"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "VISREG"
+  TEACHER: "resnet32x4"
+  STUDENT: "resnet8x4"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+VISREG:
+  LOSS:
+    CE_WEIGHT: 1.0
+    KD_WEIGHT: 0.0
+  SHAPE_WEIGHT: 52.4
+  ENERGY_WEIGHT: 0.0
+  VAR_WEIGHT: 0.0
+  WKDF_WEIGHT: 0.08
+  WKDF_RATIO: 4.0
+  PROJECTOR: "none"
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  WANDB: True

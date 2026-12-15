@@ -1,0 +1,38 @@
+# PROTOCOL VALIDATION config -- vanilla KD, ResNet56 -> ResNet20, CIFAR-100.
+# Published anchor: 70.66 top-1 (DKD, CVPR'22, Table 1 "same architectures", average over 5 trials;
+# reproduced in mdistiller's own README table).
+#
+# Every field below is copied from the OFFICIAL mdistiller configs: the DISTILLER block from
+# repos/mdistiller/configs/cifar100/kd.yaml (TYPE: "KD") and the TEACHER/STUDENT + SOLVER block from
+# repos/mdistiller/configs/cifar100/dkd/res56_res20.yaml (every cifar100 config in that repo ships the
+# identical solver block: 240 epochs, batch 64, SGD lr 0.05 x0.1 at {150,180,210}, wd 5e-4, momentum 0.9).
+# KD.TEMPERATURE 4 / CE_WEIGHT 0.1 / KD_WEIGHT 0.9 are mdistiller's CFG defaults and are left untouched.
+# This file is run with THEIR tools/train.py, not our shim.
+#
+# LOG.* are environment settings, not protocol. PREFIX is the node-a-native SSD mount (jobs are pinned to
+# node-a with --nodelist=node-a); WANDB ON by default (§6gz-wandb-default) -- the compute nodes DO reach
+# api.wandb.ai (verified 2026-07-23) and the wrapper falls back to offline if they ever stop.
+EXPERIMENT:
+  NAME: ""
+  TAG: "kd,res56,res20"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "KD"
+  TEACHER: "resnet56"
+  STUDENT: "resnet20"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  # W&B ON by default (§6gz-wandb-default): mdistiller's own trainer then logs test_acc (top-1),
+  # test_acc_top5, train_acc/loss and lr EVERY EPOCH, plus summary['best_acc']. The SLURM wrapper
+  # decides online vs offline (protocol.sh `wandb_setup image`); `WANDB=0 sbatch` sets
+  # WANDB_MODE=disabled, which makes their wandb.init a no-op without renaming any output dir.
+  WANDB: True

@@ -1,0 +1,12 @@
+# Independent model-size ladder at PER-SIZE-OPTIMAL learning rate, with the teacher's own
+# regularization recipe (AdamW wd=0.01, grad-clip 0.8, warmup 5000 + cosine).
+# SOURCE: EXPERIMENTS.md (branch b200-agent) §6gq line 10186-10192, finalized by §6gx line 10333.
+# PROTOCOL CAVEAT: this ladder is ENERGY-selected (val_metric=energy, STATE's own selector) at a
+# 200-250k budget, NOT the paper's 800k/patience-200/pearson-selected protocol. Absolute values
+# (~0.79) are therefore NOT comparable to the paper's ladder (~0.88). Quote ONLY the FLATNESS
+# as an independent replication, never the absolute numbers alongside the paper's.
+arch,params_M,lr,dps_pearson_delta,sd,n,dps_minus_plainKD
+state_xs,3.13,1e-4,0.782,0.061,5,0.172
+state_s,5.22,1e-4,0.797,0.010,3,0.216
+state_m,15.9,1e-4,0.788,0.030,5,0.150
+state_l,36.0,3e-5,0.808,0.013,3,0.189

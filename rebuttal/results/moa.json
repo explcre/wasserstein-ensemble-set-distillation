@@ -1,0 +1,186 @@
+{
+ "n_perturbations": 70,
+ "n_drugs": 70,
+ "moa-broad": {
+  "classes": {
+   "activator/agonist": {
+    "n": 8,
+    "n_drugs": 8,
+    "gain_vs_seed0_mean": 0.016540244221687317,
+    "gain_vs_seed0_min": 0.0076285600662231445,
+    "gain_vs_mean_member_mean": 0.02141288732459297,
+    "n_improved_vs_mean_member": 8
+   },
+   "inhibitor/antagonist": {
+    "n": 48,
+    "n_drugs": 48,
+    "gain_vs_seed0_mean": 0.018641198674837746,
+    "gain_vs_seed0_min": 0.0021563172340395287,
+    "gain_vs_mean_member_mean": 0.02543259138518982,
+    "n_improved_vs_mean_member": 48
+   },
+   "unclear": {
+    "n": 14,
+    "n_drugs": 14,
+    "gain_vs_seed0_mean": 0.01596820780209135,
+    "gain_vs_seed0_min": 0.0020498037338257946,
+    "gain_vs_mean_member_mean": 0.021875707773312474,
+    "n_improved_vs_mean_member": 14
+   }
+  },
+  "n_classes": 3,
+  "classes_all_improved": 3,
+  "kruskal_wallis_vs_mean_member": {
+   "H": 1.5805188272491932,
+   "p": 0.4537270770285269,
+   "n_groups": 3
+  }
+ },
+ "moa-fine": {
+  "classes": {
+   "Adrenoceptor agonist": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.02007669210433971,
+    "gain_vs_seed0_min": 0.02007669210433971,
+    "gain_vs_mean_member_mean": 0.021294611198641622,
+    "n_improved_vs_mean_member": 1
+   },
+   "Androgen receptor antagonist": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.015991121530532948,
+    "gain_vs_seed0_min": 0.0021563172340395287,
+    "gain_vs_mean_member_mean": 0.020645681768116653,
+    "n_improved_vs_mean_member": 2
+   },
+   "Cyclooxygenase inhibitor": {
+    "n": 4,
+    "n_drugs": 4,
+    "gain_vs_seed0_mean": 0.01860819756984705,
+    "gain_vs_seed0_min": 0.010336577892303356,
+    "gain_vs_mean_member_mean": 0.024811139881473376,
+    "n_improved_vs_mean_member": 4
+   },
+   "DNA methyltransferase inhibitor": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.01342153549194336,
+    "gain_vs_seed0_min": 0.01342153549194336,
+    "gain_vs_mean_member_mean": 0.023332835126547047,
+    "n_improved_vs_mean_member": 1
+   },
+   "DNA synthesis/repair inhibitor": {
+    "n": 3,
+    "n_drugs": 3,
+    "gain_vs_seed0_mean": 0.02133252223332723,
+    "gain_vs_seed0_min": 0.01166832447052002,
+    "gain_vs_mean_member_mean": 0.026490649554621732,
+    "n_improved_vs_mean_member": 3
+   },
+   "EGFR/ERBB inhibitor": {
+    "n": 3,
+    "n_drugs": 3,
+    "gain_vs_seed0_mean": 0.0186656912167867,
+    "gain_vs_seed0_min": 0.010255157947540283,
+    "gain_vs_mean_member_mean": 0.024278788697482828,
+    "n_improved_vs_mean_member": 3
+   },
+   "Glucocorticoid receptor agonist": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.009904444217681774,
+    "gain_vs_seed0_min": 0.0076285600662231445,
+    "gain_vs_mean_member_mean": 0.014883399041872691,
+    "n_improved_vs_mean_member": 2
+   },
+   "Glucose transporter inhibitor": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.015020996332168635,
+    "gain_vs_seed0_min": 0.014026761054992787,
+    "gain_vs_mean_member_mean": 0.030207807380905616,
+    "n_improved_vs_mean_member": 2
+   },
+   "HDAC inhibitor": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.013800084590911865,
+    "gain_vs_seed0_min": 0.013800084590911865,
+    "gain_vs_mean_member_mean": 0.026873943187155414,
+    "n_improved_vs_mean_member": 1
+   },
+   "JAK/STAT inhibitor": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.013250529766082764,
+    "gain_vs_seed0_min": 0.003745555877685547,
+    "gain_vs_mean_member_mean": 0.029346796144213816,
+    "n_improved_vs_mean_member": 2
+   },
+   "MEK inhibitor": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.007441759109496959,
+    "gain_vs_seed0_min": 0.007441759109496959,
+    "gain_vs_mean_member_mean": 0.010184310815051889,
+    "n_improved_vs_mean_member": 1
+   },
+   "Multi-TK inhibitor": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.015089243650436457,
+    "gain_vs_seed0_min": 0.007664024829864502,
+    "gain_vs_mean_member_mean": 0.025492571433633093,
+    "n_improved_vs_mean_member": 2
+   },
+   "Other TK inhibitor": {
+    "n": 3,
+    "n_drugs": 3,
+    "gain_vs_seed0_mean": 0.01692450046539314,
+    "gain_vs_seed0_min": 0.011886775493621826,
+    "gain_vs_mean_member_mean": 0.02087570689211486,
+    "n_improved_vs_mean_member": 3
+   },
+   "Proteasome inhibitor": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.02693110704421997,
+    "gain_vs_seed0_min": 0.02693110704421997,
+    "gain_vs_mean_member_mean": 0.03273518517876162,
+    "n_improved_vs_mean_member": 1
+   },
+   "Retinoic receptor agonist": {
+    "n": 2,
+    "n_drugs": 2,
+    "gain_vs_seed0_mean": 0.017920643091201838,
+    "gain_vs_seed0_min": 0.012103080749511719,
+    "gain_vs_mean_member_mean": 0.02315831983035166,
+    "n_improved_vs_mean_member": 2
+   },
+   "Sonic inhibitor": {
+    "n": 1,
+    "n_drugs": 1,
+    "gain_vs_seed0_mean": 0.07290822267532349,
+    "gain_vs_seed0_min": 0.07290822267532349,
+    "gain_vs_mean_member_mean": 0.049896034874331696,
+    "n_improved_vs_mean_member": 1
+   },
+   "unclear": {
+    "n": 39,
+    "n_drugs": 39,
+    "gain_vs_seed0_mean": 0.01734666946606758,
+    "gain_vs_seed0_min": 0.0020498037338257946,
+    "gain_vs_mean_member_mean": 0.02390670070192312,
+    "n_improved_vs_mean_member": 39
+   }
+  },
+  "n_classes": 17,
+  "classes_all_improved": 17,
+  "kruskal_wallis_vs_mean_member": {
+   "H": 3.3300295857987976,
+   "p": 0.9725569354557795,
+   "n_groups": 11
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "base single s0": {
+  "pearson_delta": 0.8847,
+  "pearson_edistance": 0.6422,
+  "precision_at_100": 0.1914,
+  "overlap_at_100": 0.1784,
+  "pr_auc": 0.2363,
+  "roc_auc": 0.7363,
+  "clustering_agreement": 0.4206,
+  "de_spearman_lfc_sig": 0.7726,
+  "de_sig_genes_recall": 0.3147
+ },
+ "base pool K5": {
+  "pearson_delta": 0.9025,
+  "pearson_edistance": 0.7085,
+  "precision_at_100": 0.2934,
+  "overlap_at_100": 0.2708,
+  "pr_auc": 0.3434,
+  "roc_auc": 0.7844,
+  "clustering_agreement": 0.5281,
+  "de_spearman_lfc_sig": 0.8315,
+  "de_sig_genes_recall": 0.5772
+ },
+ "base pool K3": {
+  "pearson_delta": 0.8994,
+  "pearson_edistance": 0.6939,
+  "precision_at_100": 0.2693,
+  "overlap_at_100": 0.2468,
+  "pr_auc": 0.3241,
+  "roc_auc": 0.7765,
+  "clustering_agreement": 0.4757,
+  "de_spearman_lfc_sig": 0.823,
+  "de_sig_genes_recall": 0.5256
+ },
+ "OT9 single s0": {
+  "pearson_delta": 0.8633,
+  "pearson_edistance": 0.8677,
+  "precision_at_100": 0.044,
+  "overlap_at_100": 0.0407,
+  "pr_auc": 0.1623,
+  "roc_auc": 0.6257,
+  "clustering_agreement": 0.4979,
+  "de_spearman_lfc_sig": 0.7505,
+  "de_sig_genes_recall": 0.3791
+ },
+ "OT9 pool K5": {
+  "pearson_delta": 0.895,
+  "pearson_edistance": 0.9097,
+  "precision_at_100": 0.1076,
+  "overlap_at_100": 0.096,
+  "pr_auc": 0.2284,
+  "roc_auc": 0.6673,
+  "clustering_agreement": 0.5628,
+  "de_spearman_lfc_sig": 0.7925,
+  "de_sig_genes_recall": 0.5268
+ },
+ "OT27 single s0": {
+  "pearson_delta": 0.8796,
+  "pearson_edistance": 0.8342,
+  "precision_at_100": 0.176,
+  "overlap_at_100": 0.1589,
+  "pr_auc": 0.2136,
+  "roc_auc": 0.7043,
+  "clustering_agreement": 0.591,
+  "de_spearman_lfc_sig": 0.7589,
+  "de_sig_genes_recall": 0.3302
+ },
+ "OT27 pool K3": {
+  "pearson_delta": 0.9002,
+  "pearson_edistance": 0.8517,
+  "precision_at_100": 0.225,
+  "overlap_at_100": 0.2028,
+  "pr_auc": 0.282,
+  "roc_auc": 0.7234,
+  "clustering_agreement": 0.5246,
+  "de_spearman_lfc_sig": 0.7986,
+  "de_sig_genes_recall": 0.4908
+ },
+ "mixed pool K10": {
+  "pearson_delta": 0.9034,
+  "pearson_edistance": 0.8424,
+  "precision_at_100": 0.1544,
+  "overlap_at_100": 0.1367,
+  "pr_auc": 0.2866,
+  "roc_auc": 0.7235,
+  "clustering_agreement": 0.5629,
+  "de_spearman_lfc_sig": 0.8214,
+  "de_sig_genes_recall": 0.5889
+ },
+ "paired_pearson_delta": {
+  "pool5_ot9-arm_sinkhorn_s0": {
+   "diff": 0.03169834698949542,
+   "ci": [
+    0.02727585433707548,
+    0.036120839641915356
+   ],
+   "t": 14.298830308634075,
+   "n_improved": 70
+  },
+  "pool3_ot27-arm_ot27_s0": {
+   "diff": 0.020583678994859956,
+   "ci": [
+    0.017307066353587558,
+    0.023860291636132354
+   ],
+   "t": 12.53224610984947,
+   "n_improved": 70
+  },
+  "pool3_ot27-pool3_base": {
+   "diff": 0.0008227884769439539,
+   "ci": [
+    -0.0012777748078684273,
+    0.0029233517617563353
+   ],
+   "t": 0.7814180658873441,
+   "n_improved": 40
+  },
+  "pool10_base5_ot5-fac_K5_S256_B1": {
+   "diff": 0.0008652678557804669,
+   "ci": [
+    3.179011054305547e-06,
+    0.0017273567005066282
+   ],
+   "t": 2.0023019110828613,
+   "n_improved": 42
+  }
+ }
+}

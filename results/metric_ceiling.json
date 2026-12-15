@@ -1,0 +1,520 @@
+{
+  "ceiling": 0.9470724909125607,
+  "ceiling_median": 0.9496311653464439,
+  "r_half_mean": 0.8174264704930985,
+  "r_half_median": 0.821161227227307,
+  "r_full_spearman_brown_mean": 0.89757865503145,
+  "dps_reference": 0.8882,
+  "headroom": 0.05887249091256075,
+  "n_perts": 70,
+  "reps_per_pert": 20,
+  "seed": 0,
+  "real_cells_per_pert": {
+    "median": 500,
+    "min": 500,
+    "max": 500
+  },
+  "per_pert": [
+    {
+      "pert": "[('5-Fluorouracil', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8320267778880345,
+      "r_full": 0.9083129001500702,
+      "ceiling": 0.9530545105869181
+    },
+    {
+      "pert": "[('Abiraterone acetate', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7997693317880398,
+      "r_full": 0.8887464828545365,
+      "ceiling": 0.9427335163525993
+    },
+    {
+      "pert": "[('Aprepitant', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9005407662118484,
+      "r_full": 0.9476679292776269,
+      "ceiling": 0.9734823723507411
+    },
+    {
+      "pert": "[('Artemether', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8204106611187691,
+      "r_full": 0.9013467989849825,
+      "ceiling": 0.9493928580861468
+    },
+    {
+      "pert": "[('Asciminib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8675755728939298,
+      "r_full": 0.9290928683004405,
+      "ceiling": 0.9638946354765341
+    },
+    {
+      "pert": "[('Ataluren', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.808078925527832,
+      "r_full": 0.8938535968964184,
+      "ceiling": 0.9454383094080853
+    },
+    {
+      "pert": "[('Atazanavir (sulfate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.861175916009476,
+      "r_full": 0.9254105521157961,
+      "ceiling": 0.9619826152877172
+    },
+    {
+      "pert": "[('Bestatin (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8080588333817381,
+      "r_full": 0.893841304788041,
+      "ceiling": 0.9454318086398622
+    },
+    {
+      "pert": "[('Bexarotene', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8897696312774711,
+      "r_full": 0.9416699438396553,
+      "ceiling": 0.9703967971091286
+    },
+    {
+      "pert": "[('Brimonidine', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8095237659967165,
+      "r_full": 0.8947368155187694,
+      "ceiling": 0.9459052888734524
+    },
+    {
+      "pert": "[('Budesonide', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9423903427127687,
+      "r_full": 0.9703408444634394,
+      "ceiling": 0.9850588025409648
+    },
+    {
+      "pert": "[('Cabozantinib (S-malate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7674690797058143,
+      "r_full": 0.8684384790862145,
+      "ceiling": 0.9319004662978845
+    },
+    {
+      "pert": "[('Canagliflozin (hemihydrate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.871884710835705,
+      "r_full": 0.9315581304646172,
+      "ceiling": 0.9651725910243293
+    },
+    {
+      "pert": "[('Captopril', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7982138024428351,
+      "r_full": 0.8877852025810042,
+      "ceiling": 0.9422235417251069
+    },
+    {
+      "pert": "[('Carbamazepine', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7679011396127675,
+      "r_full": 0.8687150230368254,
+      "ceiling": 0.9320488308220902
+    },
+    {
+      "pert": "[('Cinacalcet', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7464213408288416,
+      "r_full": 0.8548009845946961,
+      "ceiling": 0.9245544789760612
+    },
+    {
+      "pert": "[('Clobetasol propionate', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.917044572317165,
+      "r_full": 0.9567274392673273,
+      "ceiling": 0.9781244497850605
+    },
+    {
+      "pert": "[('Clopidogrel', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9057389265768773,
+      "r_full": 0.9505383071581393,
+      "ceiling": 0.9749555411187422
+    },
+    {
+      "pert": "[('Cyclosporin A', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8618855768540543,
+      "r_full": 0.9258201337059007,
+      "ceiling": 0.9621954758290545
+    },
+    {
+      "pert": "[('Dapagliflozin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7142625991867849,
+      "r_full": 0.8333176020122217,
+      "ceiling": 0.91286231273518
+    },
+    {
+      "pert": "[('Darolutamide', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.883038595057004,
+      "r_full": 0.9378868785536202,
+      "ceiling": 0.9684455991709706
+    },
+    {
+      "pert": "[('Delamanid', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8114180075361,
+      "r_full": 0.8958926146922819,
+      "ceiling": 0.9465160403777011
+    },
+    {
+      "pert": "[('Dexamethasone', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8821574444431285,
+      "r_full": 0.9373896397961875,
+      "ceiling": 0.9681888451103883
+    },
+    {
+      "pert": "[('Digitoxin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8219117933358449,
+      "r_full": 0.9022520149902081,
+      "ceiling": 0.9498694726067409
+    },
+    {
+      "pert": "[('Dihydroartemisinin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.6657621594887394,
+      "r_full": 0.7993484012064208,
+      "ceiling": 0.8940628619993232
+    },
+    {
+      "pert": "[('Econazole', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8632335210581721,
+      "r_full": 0.9265972421620264,
+      "ceiling": 0.9625992115943304
+    },
+    {
+      "pert": "[('Entrectinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7807070162948453,
+      "r_full": 0.876850609505969,
+      "ceiling": 0.9364030166044794
+    },
+    {
+      "pert": "[('Erythromycin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7154242585347259,
+      "r_full": 0.8341076616764462,
+      "ceiling": 0.9132949477996942
+    },
+    {
+      "pert": "[('Esmolol (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8389112544506103,
+      "r_full": 0.9123999349291512,
+      "ceiling": 0.9551962808392582
+    },
+    {
+      "pert": "[('Estrone sulfate (potassium)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8992084258550388,
+      "r_full": 0.9469296930379908,
+      "ceiling": 0.9731031255925503
+    },
+    {
+      "pert": "[('Fedratinib (hydrochloride hydrate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8988965998145506,
+      "r_full": 0.9467567637988696,
+      "ceiling": 0.9730142670068459
+    },
+    {
+      "pert": "[('Filgotinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7268085890222082,
+      "r_full": 0.8417940397595056,
+      "ceiling": 0.9174933458938574
+    },
+    {
+      "pert": "[('Flutamide', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7862148510909461,
+      "r_full": 0.8803138666222136,
+      "ceiling": 0.9382504285222648
+    },
+    {
+      "pert": "[('Fulvestrant', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8361174747613485,
+      "r_full": 0.9107450762321445,
+      "ceiling": 0.9543296475705575
+    },
+    {
+      "pert": "[('Gefitinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7708812332986514,
+      "r_full": 0.8706187843695395,
+      "ceiling": 0.9330695495886357
+    },
+    {
+      "pert": "[('Idoxuridine', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8984541785850354,
+      "r_full": 0.9465113129616596,
+      "ceiling": 0.9728881297259514
+    },
+    {
+      "pert": "[('Imiquimod (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8048343930915385,
+      "r_full": 0.8918650887552302,
+      "ceiling": 0.9443860909369802
+    },
+    {
+      "pert": "[('Ivermectin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8156394367365432,
+      "r_full": 0.8984597054166056,
+      "ceiling": 0.9478711438885591
+    },
+    {
+      "pert": "[('Ixazomib citrate', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7636413900797282,
+      "r_full": 0.8659826134441158,
+      "ceiling": 0.9305818682115592
+    },
+    {
+      "pert": "[('Lactate (calcium)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8411522579086153,
+      "r_full": 0.9137237339231131,
+      "ceiling": 0.9558889757305046
+    },
+    {
+      "pert": "[('Loperamide (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8706106835799167,
+      "r_full": 0.9308304407989041,
+      "ceiling": 0.964795543521478
+    },
+    {
+      "pert": "[('Malotilate', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9336392827915109,
+      "r_full": 0.9656809220835195,
+      "ceiling": 0.9826906543177866
+    },
+    {
+      "pert": "[('Meloxicam', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8128050291903902,
+      "r_full": 0.8967373943720731,
+      "ceiling": 0.9469621926835692
+    },
+    {
+      "pert": "[('Methotrexate', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7225989077176384,
+      "r_full": 0.8389636200049,
+      "ceiling": 0.9159495728504381
+    },
+    {
+      "pert": "[('Methyl aminolevulinate (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8244904538677635,
+      "r_full": 0.9038035273025565,
+      "ceiling": 0.9506858194495995
+    },
+    {
+      "pert": "[('Methylthiouracil', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7050007691895348,
+      "r_full": 0.8269800013341391,
+      "ceiling": 0.9093844079013775
+    },
+    {
+      "pert": "[('Nafamostat (mesylate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8713779655361952,
+      "r_full": 0.9312688100252631,
+      "ceiling": 0.9650226992279834
+    },
+    {
+      "pert": "[('Neratinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7631342866086875,
+      "r_full": 0.865656453288698,
+      "ceiling": 0.9304066064300586
+    },
+    {
+      "pert": "[('Omeprazole (sodium)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7005394275186169,
+      "r_full": 0.8239025995896206,
+      "ceiling": 0.9076908061612283
+    },
+    {
+      "pert": "[('Omeprazole', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.6034723368779124,
+      "r_full": 0.7527068886675287,
+      "ceiling": 0.8675868190950855
+    },
+    {
+      "pert": "[('Osimertinib (mesylate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7492542273944994,
+      "r_full": 0.85665561433058,
+      "ceiling": 0.9255569211726419
+    },
+    {
+      "pert": "[('Ouabain (Octahydrate)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9146630143140039,
+      "r_full": 0.9554297622881847,
+      "ceiling": 0.9774608750677363
+    },
+    {
+      "pert": "[('Oxaprozin', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8730582978654364,
+      "r_full": 0.9322275754688318,
+      "ceiling": 0.9655193294123281
+    },
+    {
+      "pert": "[('Pentoxifylline', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9169638058157379,
+      "r_full": 0.9566834835731668,
+      "ceiling": 0.9781019801499058
+    },
+    {
+      "pert": "[('Pimozide', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8481235703790819,
+      "r_full": 0.9178212798888953,
+      "ceiling": 0.9580298950914294
+    },
+    {
+      "pert": "[('Pioglitazone', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8708540719166618,
+      "r_full": 0.9309695341705458,
+      "ceiling": 0.9648676252059377
+    },
+    {
+      "pert": "[('Piroxicam', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.9006571536813379,
+      "r_full": 0.9477323692354261,
+      "ceiling": 0.9735154694381729
+    },
+    {
+      "pert": "[('Ponatinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8501814791322737,
+      "r_full": 0.9190249591418511,
+      "ceiling": 0.958657894737143
+    },
+    {
+      "pert": "[('Proglumide', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7012031978530537,
+      "r_full": 0.824361485727259,
+      "ceiling": 0.9079435476544007
+    },
+    {
+      "pert": "[('Ranolazine', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7590399829449666,
+      "r_full": 0.8630161796256497,
+      "ceiling": 0.9289866412525262
+    },
+    {
+      "pert": "[('Talc', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8553013321499499,
+      "r_full": 0.9220079965757524,
+      "ceiling": 0.9602124747032567
+    },
+    {
+      "pert": "[('Tazarotene', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8591149645702807,
+      "r_full": 0.9242192989058728,
+      "ceiling": 0.9613632502368046
+    },
+    {
+      "pert": "[('Tirabrutinib (hydrochloride)', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8970220704227077,
+      "r_full": 0.9457160086944344,
+      "ceiling": 0.9724793101626555
+    },
+    {
+      "pert": "[('Trametinib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.965793541796035,
+      "r_full": 0.9825991603509326,
+      "ceiling": 0.9912613985982369
+    },
+    {
+      "pert": "[('Valdecoxib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.6790566899253644,
+      "r_full": 0.8088549886371603,
+      "ceiling": 0.8993636576141824
+    },
+    {
+      "pert": "[('Vismodegib', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.6486656173062441,
+      "r_full": 0.7868977317136014,
+      "ceiling": 0.8870725628231331
+    },
+    {
+      "pert": "[('Voriconazole', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7669708043624586,
+      "r_full": 0.868119385412471,
+      "ceiling": 0.9317292446910052
+    },
+    {
+      "pert": "[('Vortioxetine', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.8116002674159463,
+      "r_full": 0.8960036957530451,
+      "ceiling": 0.946574717469807
+    },
+    {
+      "pert": "[('Zileuton', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.7840239113879313,
+      "r_full": 0.8789387926734434,
+      "ceiling": 0.937517355931848
+    },
+    {
+      "pert": "[('\u03b3-Oryzanol', 0.05, 'uM')]",
+      "n_cells": 500,
+      "r_half": 0.766080637393915,
+      "r_full": 0.8675488776371706,
+      "ceiling": 0.9314230390306923
+    }
+  ],
+  "estimator": "For each of the 70 eval perts: split its real cells into random disjoint halves, form two delta estimates against a SHARED control mean (the mean of every C32 plate10 DMSO cell in c26.h5ad), correlate them across genes, average over reps -> r_half(p).  Spearman-Brown r_full = 2r/(1+r) and the attenuation correction ceiling = sqrt(r_full) are applied PER PERTURBATION and only then averaged over perts.  The chain does NOT compose as scalars: both maps are concave, so the averaged value sits below the value of the averaged inputs.",
+  "caveats": [
+    "UPPER bound: both halves share one control mean, which inflates r_half.",
+    "Sampling noise only: systematic error (plate/batch, log1p, HVG) would lower the true ceiling.",
+    "Control-block dependent: this uses the FULL-plate control mean, not the 1000-cell seed-derived block cell-eval scores against.  Recomputing on the block-0 control gives a different value; see paper/verify/constants.json."
+  ],
+  "sources": [
+    "$SCD_DATA/arc_data/tahoe_holdout_h5ad/c26.h5ad",
+    "$SCD_DATA/arc_state_se/st_hvg_tahoe/fewshot/generalization.toml",
+    "$SCD_DATA/scdistill_fewshot/C32_simulated_fewshot.h5ad"
+  ]
+}

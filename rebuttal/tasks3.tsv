@@ -1,0 +1,10 @@
+arm_ratio4_s3	3	$SCD_REB_TRAIN/ratio4_seed3	1	--emit_members_cells
+arm_rb_s3	3	$SCD_REB_TRAIN/rb_seed3	1	--emit_members_cells
+arm_cccCb05_s3	3	$SCD_REB_TRAIN/cccCb05_seed3	1	--emit_members_cells
+arm_calib_s3	3	$SCD_REB_TRAIN/calib_seed3	1	--emit_members_cells --calib_frac 0.10
+arm_calibEq19_s3	3	$SCD_REB_TRAIN/calib_seed3	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json
+arm_ratio4_s4	4	$SCD_REB_TRAIN/ratio4_seed4	1	--emit_members_cells
+arm_rb_s4	4	$SCD_REB_TRAIN/rb_seed4	1	--emit_members_cells
+arm_cccCb05_s4	4	$SCD_REB_TRAIN/cccCb05_seed4	1	--emit_members_cells
+arm_calib_s4	4	$SCD_REB_TRAIN/calib_seed4	1	--emit_members_cells --calib_frac 0.10
+arm_calibEq19_s4	4	$SCD_REB_TRAIN/calib_seed4	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json

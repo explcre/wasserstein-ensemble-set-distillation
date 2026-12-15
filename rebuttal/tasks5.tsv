@@ -1,0 +1,1 @@
+regress_calibEq19_s0	0	$SCD_RUNS/calib_fold/calib10_seed0	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json

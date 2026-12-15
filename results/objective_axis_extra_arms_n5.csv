@@ -1,0 +1,15 @@
+# SIX ADDITIONAL objective-axis arms the lab ran at n=5, trained-to-full, seed-PAIRED against the
+# same WKD-F baseline (distilled_plus_wkdf) on the same teacher/student/split/metric.
+# These are NOT in paper/main.tex Table 2 (tab:arms), which reports only 10 arms.
+# SOURCE: EXPERIMENTS.md (branch b200-agent) §beat-wkdf-FINAL-n5, lines 16140-16149.
+# PROTOCOL CAVEAT: 500k-step ceiling, early-stop patience 45 (the collaborating site's protocol),
+# vs the paper's 800k / patience 200. Same teacher, student (state_xs), split (generalization.toml),
+# metric (cell-eval pearson_delta), and same paired-by-seed design. Quote as a SEPARATE
+# cross-site block, not merged into the paper's own table.
+arm,mechanism,paired_delta,se,n,verdict
+corr-teacher denoise (dps),teacher-target denoising at the teacher+real level,-0.0026,0.0053,5,tie
+corr-teacher denoise (teacher-only),teacher-target denoising at the teacher-only level,+0.0021,0.0066,5,tie
+feature-align (FitNets hint),intermediate-feature hint regression,-0.0016,0.0173,5,tie
+huber robust mean leg,robust (Huber) replacement of the WKD-F mean leg,-0.0093,0.0042,5,slight regression
+fusion ba_dn,bias-aware James-Stein teacher/real target fusion with low-rank denoised real leg,-0.0337,0.0029,5,regression
+gene-manifold Laplacian,gene-graph Laplacian smoothness penalty,-0.0217,0.0210,5,regression

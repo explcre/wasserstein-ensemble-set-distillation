@@ -1,0 +1,31 @@
+# OFFICIAL mdistiller RKD at the cheapest standard pair, ResNet56 -> ResNet20, CIFAR-100.
+# The distiller code is theirs, unmodified (repos/mdistiller/mdistiller/distillers/RKD.py); all RKD
+# hyper-parameters are left at their cfg.py defaults, exactly as their own configs/cifar100/rkd.yaml does
+# (that file only exists for res32x4->res8x4, so this copies it and swaps the pair -- the documented
+# "change settings at command line" route, written down instead of typed).
+# SOLVER block is byte-identical to every configs/cifar100/*.yaml in that repo.
+# Published anchors for this pair (DKD CVPR'22 Table 1, avg of 5 trials): FitNet 69.21, RKD 69.61, KD 70.66.
+EXPERIMENT:
+  NAME: ""
+  TAG: "rkd,res56,res20"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "RKD"
+  TEACHER: "resnet56"
+  STUDENT: "resnet20"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  # W&B ON by default (§6gz-wandb-default): mdistiller's own trainer then logs test_acc (top-1),
+  # test_acc_top5, train_acc/loss and lr EVERY EPOCH, plus summary['best_acc']. The SLURM wrapper
+  # decides online vs offline (protocol.sh `wandb_setup image`); `WANDB=0 sbatch` sets
+  # WANDB_MODE=disabled, which makes their wandb.init a no-op without renaming any output dir.
+  WANDB: True

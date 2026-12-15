@@ -1,0 +1,10 @@
+{
+ "n_runs": 19,
+ "runtime_h_median": 2.135501817586389,
+ "runtime_h_range": [
+  1.2334967628555555,
+  3.1170043672347223
+ ],
+ "stop_step_median": 464000,
+ "note": "B200, W&B _runtime of the original campaign; 2-3 training processes per GPU (submitted supplement, compute paragraph), so ~1 GPU-hour per member. An earlier note here said ~8 per GPU; that was wrong (EXPERIMENTS \u00a7rebuttal-1027-R12)."
+}

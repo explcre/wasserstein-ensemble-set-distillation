@@ -1,0 +1,49 @@
+# PUBLISHED image-KD anchors on CIFAR-100, transcribed from the arXiv LaTeX SOURCE of
+# DKD (CVPR'22, 2203.08679) Table 1 and WKD (NeurIPS'24, 2412.08139) Table 11 -- NOT from abstracts.
+# SOURCE of the transcription: design/image_kd_benchmark.md lines 60-100 (branch b200-agent).
+# These are OTHER AUTHORS' numbers. Cite dkd2022 / wkd2024, never claim them as ours.
+#
+# SHARED PROTOCOL (verified in code and in both papers' text): CIFAR-100, 50k train / 10k val,
+# 240 epochs, batch 64, SGD momentum 0.9, weight decay 5e-4, lr 0.05 (0.01 for MobileNet/ShuffleNet
+# students), x0.1 at epochs {150,180,210}. Metric = top-1 on the 10k val set.
+# DKD averages 5 trials; WKD reports mean +/- sd over 3 runs.
+#
+# OUR TWO HARNESS VALIDATIONS (these ARE ours and are the quotable part):
+#   vanilla KD, RN56->RN20 : ours 70.61 final-epoch vs published 70.66  (delta -0.05)
+#                            [design/image_kd_benchmark.md:102-110]
+#   WKD-F,      RN32x4->RN8x4: ours 76.37 vs published 76.77 +/- 0.26   (delta -0.40)
+#                            [EXPERIMENTS.md:13368]
+# NOTE: mdistiller's headline `best_acc` is a max over 240 evals and is ~+0.55 OPTIMISTIC versus the
+# published final-epoch convention. Never compare a `best_acc` number against these anchors.
+source,method,teacher_student,top1,sd,trials
+DKD2022_Table1,teacher,RN56->RN20,72.34,,5
+DKD2022_Table1,student_no_KD,RN56->RN20,69.06,,5
+DKD2022_Table1,FitNet,RN56->RN20,69.21,,5
+DKD2022_Table1,RKD,RN56->RN20,69.61,,5
+DKD2022_Table1,CRD,RN56->RN20,71.16,,5
+DKD2022_Table1,OFD,RN56->RN20,70.98,,5
+DKD2022_Table1,ReviewKD,RN56->RN20,71.89,,5
+DKD2022_Table1,KD,RN56->RN20,70.66,,5
+DKD2022_Table1,DKD,RN56->RN20,71.97,,5
+DKD2022_Table1,teacher,RN32x4->RN8x4,79.42,,5
+DKD2022_Table1,student_no_KD,RN32x4->RN8x4,72.50,,5
+DKD2022_Table1,FitNet,RN32x4->RN8x4,73.50,,5
+DKD2022_Table1,RKD,RN32x4->RN8x4,71.90,,5
+DKD2022_Table1,CRD,RN32x4->RN8x4,75.51,,5
+DKD2022_Table1,OFD,RN32x4->RN8x4,74.95,,5
+DKD2022_Table1,ReviewKD,RN32x4->RN8x4,75.63,,5
+DKD2022_Table1,KD,RN32x4->RN8x4,73.33,,5
+DKD2022_Table1,DKD,RN32x4->RN8x4,76.32,,5
+WKD2024_Table11,KD,RN32x4->RN8x4,73.33,0.25,3
+WKD2024_Table11,FitNet,RN32x4->RN8x4,73.50,0.28,3
+WKD2024_Table11,NST,RN32x4->RN8x4,73.30,0.28,3
+WKD2024_Table11,CRD,RN32x4->RN8x4,75.51,0.18,3
+WKD2024_Table11,ReviewKD,RN32x4->RN8x4,75.63,,3
+WKD2024_Table11,DKD,RN32x4->RN8x4,76.32,,3
+WKD2024_Table11,WCoRD_OT_crossinstance,RN32x4->RN8x4,75.95,,3
+WKD2024_Table11,EMD+IPOT_OT,RN32x4->RN8x4,74.19,,3
+WKD2024_Table11,WKD-L,RN32x4->RN8x4,76.53,0.14,3
+WKD2024_Table11,WKD-F,RN32x4->RN8x4,76.77,0.26,3
+WKD2024_Table11,WKD-L+WKD-F,RN32x4->RN8x4,77.28,0.24,3
+ours_reproduction,KD,RN56->RN20,70.61,,1
+ours_reproduction,WKD-F,RN32x4->RN8x4,76.37,,1

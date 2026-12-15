@@ -1,0 +1,10 @@
+arm_shapeC_s0	0	$SCD_REB_TRAIN/shapeC_seed0	1	--emit_members_cells
+arm_shapeC_s1	1	$SCD_REB_TRAIN/shapeC_seed1	1	--emit_members_cells
+arm_shapeC_s2	2	$SCD_REB_TRAIN/shapeC_seed2	1	--emit_members_cells
+arm_shapeC_s3	3	$SCD_REB_TRAIN/shapeC_seed3	1	--emit_members_cells
+arm_shapeC_s4	4	$SCD_REB_TRAIN/shapeC_seed4	1	--emit_members_cells
+arm_shapeS_s0	0	$SCD_REB_TRAIN/shapeS_seed0	1	--emit_members_cells
+arm_shapeS_s1	1	$SCD_REB_TRAIN/shapeS_seed1	1	--emit_members_cells
+arm_shapeS_s2	2	$SCD_REB_TRAIN/shapeS_seed2	1	--emit_members_cells
+arm_shapeS_s3	3	$SCD_REB_TRAIN/shapeS_seed3	1	--emit_members_cells
+arm_shapeS_s4	4	$SCD_REB_TRAIN/shapeS_seed4	1	--emit_members_cells

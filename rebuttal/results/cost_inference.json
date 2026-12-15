@@ -1,0 +1,11 @@
+{
+ "device": "NVIDIA H100 NVL",
+ "cell_params_M": 9.355472,
+ "cell_emit_70perts_K1_ms": 150.96595883369446,
+ "cell_emit_70perts_K5_ms": 754.3001361191273,
+ "resnet8x4_params_M": 1.23354,
+ "resnet8x4_test10k_K1_ms": 76.43334567546844,
+ "resnet8x4_test10k_K6_ms": 458.14552158117294,
+ "resnet32x4_params_M": 7.43386,
+ "resnet32x4_test10k_K1_ms": 316.7482540011406
+}

@@ -1,0 +1,49 @@
+mem14_S256_B3	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed5,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed6,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed7,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed8,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed9,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed10,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed11,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed12,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed13	0	--emit_block_size 256 --emit_n_blocks 3 --emit_members_cells
+mem14_S200_B5	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed5,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed6,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed7,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed8,$SCD_RUNS/dps_more/distilled_plus_wkdf_seed9,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed10,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed11,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed12,$SCD_RUNS/dps_more2/distilled_plus_wkdf_seed13	0	--emit_block_size 200 --emit_n_blocks 5
+fac_s0_S200_B1	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0	1	--emit_block_size 200 --emit_n_blocks 1
+fac_s0_S200_B5all	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0	1	--emit_block_size 200 --emit_n_blocks 5 --emit_block_assign all
+fac_K5_S200_B1	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4	1	--emit_block_size 200 --emit_n_blocks 1
+fac_K5_S200_B5mem	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4	1	--emit_block_size 200 --emit_n_blocks 5 --emit_block_assign member
+fac_s0_S256_B3all	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0	1	--emit_block_size 256 --emit_n_blocks 3 --emit_block_assign all
+fac_K5_S256_B1	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4	1	--emit_members_cells
+bary_K5_S256_B1	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4	1	--ensemble_barycenter
+arm_base_s0	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0	1	--emit_members_cells 
+arm_base_s1	1	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1	1	--emit_members_cells 
+arm_base_s2	2	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2	1	--emit_members_cells 
+arm_base_s3	3	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed3	1	--emit_members_cells 
+arm_base_s4	4	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed4	1	--emit_members_cells 
+arm_mmddef_s0	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_mmd_seed0	1	--emit_members_cells 
+arm_mmddef_s1	1	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_mmd_seed1	1	--emit_members_cells 
+arm_mmddef_s2	2	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_mmd_seed2	1	--emit_members_cells 
+arm_mmddef_s3	3	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_mmd_seed3	1	--emit_members_cells 
+arm_mmddef_s4	4	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_mmd_seed4	1	--emit_members_cells 
+arm_sinkhorn_s0	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_sinkhorn_seed0	1	--emit_members_cells 
+arm_sinkhorn_s1	1	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_sinkhorn_seed1	1	--emit_members_cells 
+arm_sinkhorn_s2	2	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_sinkhorn_seed2	1	--emit_members_cells 
+arm_sinkhorn_s3	3	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_sinkhorn_seed3	1	--emit_members_cells 
+arm_sinkhorn_s4	4	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_sinkhorn_seed4	1	--emit_members_cells 
+arm_mmdbw3_s0	0	$SCD_RUNS/beyondw_mmdbw/mmd_bw3.0_seed0	1	--emit_members_cells 
+arm_mmdbw3_s1	1	$SCD_RUNS/beyondw_mmdbw/mmd_bw3.0_seed1	1	--emit_members_cells 
+arm_mmdbw3_s2	2	$SCD_RUNS/beyondw_mmdbw/mmd_bw3.0_seed2	1	--emit_members_cells 
+arm_mmdbw3_s3	3	$SCD_RUNS/tie_escalation/mmdbw3_seed3	1	--emit_members_cells 
+arm_mmdbw3_s4	4	$SCD_RUNS/tie_escalation/mmdbw3_seed4	1	--emit_members_cells 
+arm_ccc03_s0	0	$SCD_RUNS/ccc_calib/ccc0.3_dn0_seed0	1	--emit_members_cells 
+arm_ccc03_s1	1	$SCD_RUNS/ccc_seeds/abs_ccc0.3_dn0_seed1	1	--emit_members_cells 
+arm_ccc03_s2	2	$SCD_RUNS/ccc_seeds/abs_ccc0.3_dn0_seed2	1	--emit_members_cells 
+arm_ccc03_s3	3	$SCD_RUNS/tie_escalation/ccc03_seed3	1	--emit_members_cells 
+arm_ccc03_s4	4	$SCD_RUNS/tie_escalation/ccc03_seed4	1	--emit_members_cells 
+arm_ratio4_s0	0	$SCD_RUNS/wkdf_ratio/ratio4_seed0	1	--emit_members_cells 
+arm_rb_s0	0	$SCD_RUNS/wkdf_rb/rb_seed0	1	--emit_members_cells 
+arm_cccCb05_s0	0	$SCD_RUNS/ccc_lambda/lam0.5_seed0	1	--emit_members_cells 
+arm_ratio4_s1	1	$SCD_RUNS/wkdf_ratio/ratio4_seed1	1	--emit_members_cells 
+arm_rb_s1	1	$SCD_RUNS/wkdf_rb/rb_seed1	1	--emit_members_cells 
+arm_cccCb05_s1	1	$SCD_RUNS/ccc_lambda/lam0.5_seed1	1	--emit_members_cells 
+arm_ratio4_s2	2	$SCD_RUNS/wkdf_ratio/ratio4_seed2	1	--emit_members_cells 
+arm_rb_s2	2	$SCD_RUNS/wkdf_rb/rb_seed2	1	--emit_members_cells 
+arm_cccCb05_s2	2	$SCD_RUNS/ccc_lambda/lam0.5_seed2	1	--emit_members_cells 
+arm_calib_s0	0	$SCD_RUNS/calib_fold/calib10_seed0	1	--emit_members_cells --calib_frac 0.10
+arm_calibEq19_s0	0	$SCD_RUNS/calib_fold/calib10_seed0	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json
+arm_calib_s1	1	$SCD_RUNS/calib_fold/calib10_seed1	1	--emit_members_cells --calib_frac 0.10
+arm_calibEq19_s1	1	$SCD_RUNS/calib_fold/calib10_seed1	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json
+arm_calib_s2	2	$SCD_RUNS/calib_fold/calib10_seed2	1	--emit_members_cells --calib_frac 0.10
+arm_calibEq19_s2	2	$SCD_RUNS/calib_fold/calib10_seed2	1	--emit_members_cells --offset_calib --calib_frac 0.10 --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json

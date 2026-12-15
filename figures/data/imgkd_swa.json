@@ -1,0 +1,43 @@
+{
+  "root": "$SCD_RUNS/imgkd_official",
+  "checkpoint": "final epoch; SWA over student_100/200/latest",
+  "per_run": [
+    {
+      "seed": "0",
+      "single": 75.92,
+      "within_run_swa": 13.28,
+      "n_ckpt": 3
+    },
+    {
+      "seed": "1",
+      "single": 76.16,
+      "within_run_swa": 13.34,
+      "n_ckpt": 3
+    },
+    {
+      "seed": "2",
+      "single": 76.21,
+      "within_run_swa": 15.93,
+      "n_ckpt": 3
+    },
+    {
+      "seed": "3",
+      "single": 76.17,
+      "within_run_swa": 15.21,
+      "n_ckpt": 3
+    },
+    {
+      "seed": "4",
+      "single": 75.86,
+      "within_run_swa": 14.07,
+      "n_ckpt": 3
+    },
+    {
+      "seed": "5",
+      "single": 76.01,
+      "within_run_swa": 12.82,
+      "n_ckpt": 3
+    }
+  ],
+  "across_run_soup": 1.05
+}

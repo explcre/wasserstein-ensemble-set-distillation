@@ -1,0 +1,40 @@
+# VISReg arm: full VISReg (shape + energy + var)  --  CIFAR-100, ResNet56 -> ResNet20 (the cheapest standard pair; KD anchor 70.66).
+# The recipe that LOST on the cell task (0.654 vs shape-only 0.723).
+#
+# Base loss = mdistiller's KD, byte-identically (CE 0.1 / KD 0.9 / T 4, their cfg.py defaults), so this arm
+# differs from the published KD number by exactly the cloud legs. SOLVER block is byte-identical to every
+# repos/mdistiller/configs/cifar100/*.yaml. Hint layer -1 and instance-wise cloud scope are WKD-F's own choices.
+#
+# LEG WEIGHTS are calibrated ONCE, not swept (image_kd/dry_run.py --calibrate, one real batch, real trained
+# teacher, freshly initialised student): at initialisation the KD base is 17.30 and the unweighted legs are
+# shape 1.800 / energy 8.833 / var 2.289, so parity weights are 9.61 / 1.96 / 7.56. Every arm below divides
+# those by its number of enabled legs, so ALL arms apply the SAME total cloud-loss magnitude at init (= the KD
+# term) and differ only in the COMPOSITION of the discrepancy. See design/image_kd_benchmark.md 3c.
+EXPERIMENT:
+  NAME: ""
+  TAG: "visreg-full,res56,res20"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "VISREG"
+  TEACHER: "resnet56"
+  STUDENT: "resnet20"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+VISREG:
+  SHAPE_WEIGHT: 3.20
+  ENERGY_WEIGHT: 0.65
+  VAR_WEIGHT: 2.52
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  # W&B ON by default (§6gz-wandb-default): mdistiller's own trainer then logs test_acc (top-1),
+  # test_acc_top5, train_acc/loss and lr EVERY EPOCH, plus summary['best_acc']. The SLURM wrapper
+  # decides online vs offline (protocol.sh `wandb_setup image`); `WANDB=0 sbatch` sets
+  # WANDB_MODE=disabled, which makes their wandb.init a no-op without renaming any output dir.
+  WANDB: True

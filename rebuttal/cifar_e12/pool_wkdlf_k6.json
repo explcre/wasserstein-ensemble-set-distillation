@@ -1,0 +1,31 @@
+{
+ "n_test": 10000,
+ "members_files": [
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m0/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m1/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m2/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m3/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m4/student_latest",
+  "$SCD_CIFAR_E12/pool_wkdlf_k6/m5/student_latest"
+ ],
+ "members": [
+  76.81999969482422,
+  76.51000213623047,
+  76.56999969482422,
+  76.55000305175781,
+  76.19999694824219,
+  76.25
+ ],
+ "pool_softmax": 78.83999633789062,
+ "pool_logit": 78.69999694824219,
+ "expected_members": [
+  76.81,
+  76.51,
+  76.57,
+  76.55,
+  76.2,
+  76.25
+ ],
+ "expected_pool_softmax": null,
+ "verdict": "POOL_EVAL_PASS"
+}

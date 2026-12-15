@@ -1,0 +1,10 @@
+arm,k,seed,epoch,n_models,top1,top5,checkpoint,complete,n_test
+single,1,0,240,1,73.76999855041504,93.34999918937683,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed0EXPERIMENT.NAME:wkdf_seed0,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,1,240,1,73.2699990272522,93.30000281333923,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed1EXPERIMENT.NAME:wkdf_seed1,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,2,240,1,73.79000186920166,93.26000213623047,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed2EXPERIMENT.NAME:wkdf_seed2,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,3,240,1,73.76999855041504,93.41999888420105,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed3EXPERIMENT.NAME:wkdf_seed3,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,4,240,1,72.96000123023987,93.2099997997284,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed4EXPERIMENT.NAME:wkdf_seed4,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,5,240,1,73.46000075340271,93.16999912261963,"$SCD_RUNS/imgkd/cifar100_imgkd/wkdf_seed5EXPERIMENT.NAME:wkdf_seed5,LOG.PREFIX:$SCD_RUNS/imgkd,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+prediction_pool,6,-1,-1,6,76.78999900817871,94.47000026702881,mean softmax,True,10000
+weight_soup,6,-1,-1,6,0.9700000286102295,5.790000036358833,mean of state_dicts,True,10000
+teacher,0,-1,-1,1,79.42000031471252,94.56999897956848,$SCD_REPO/repos/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth,True,10000

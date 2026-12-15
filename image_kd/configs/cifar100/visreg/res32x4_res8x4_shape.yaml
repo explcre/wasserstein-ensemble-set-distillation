@@ -1,0 +1,42 @@
+# §6gz-combined PARENT 2 -- the centred sliced-Wasserstein SHAPE leg ALONE, at RN32x4 -> RN8x4.
+#
+# Identical to `res32x4_res8x4_wkdf.yaml` in EVERY respect (pair, solver, CE-only base, projector, hint layer)
+# except which feature leg is on, so parent-vs-parent-vs-combined differs only in the discrepancy. This is the
+# arm that must be beaten from the other side: if the combination does not beat BOTH parents it is not a method.
+#
+# WEIGHT CALIBRATION (calibrated ONCE, NOT swept -- `python -m image_kd.dry_run --calibrate --cfg
+# image_kd/configs/cifar100/visreg/res32x4_res8x4_wkdf.yaml`, one real batch, real trained RN32x4 teacher,
+# freshly initialised RN8x4 student): unweighted legs at init are shape 0.210218 and WKD-F(ratio 4) 550.889, and
+# WKD-F's own published weight 0.08 puts its feature term at 44.07. The pre-registered rule
+# (design/combined_wkdf_shape.md 7) is a 1 : 4 shape : moment split, i.e. the shape leg carries 11.02 at init,
+# so SHAPE_WEIGHT = 11.02 / 0.210218 = 52.4. The SAME absolute weight is used here and in the combined arm, so
+# the shape leg has the same magnitude whether or not the moment legs are present.
+EXPERIMENT:
+  NAME: ""
+  TAG: "combined-shape,res32x4,res8x4"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "VISREG"
+  TEACHER: "resnet32x4"
+  STUDENT: "resnet8x4"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+VISREG:
+  LOSS:
+    CE_WEIGHT: 1.0
+    KD_WEIGHT: 0.0
+  SHAPE_WEIGHT: 52.4
+  ENERGY_WEIGHT: 0.0
+  VAR_WEIGHT: 0.0
+  WKDF_WEIGHT: 0.0
+  PROJECTOR: "none"
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  WANDB: True

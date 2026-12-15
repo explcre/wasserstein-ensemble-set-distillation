@@ -1,0 +1,34 @@
+# --- Python bytecode -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+
+# --- the one machine-specific file (config.env.example is tracked) ----------
+config.env
+
+# --- upstream checkouts fetched by setup_third_party.sh --------------------
+repos/
+
+# --- generated outputs -----------------------------------------------------
+# Figures: figures/*.py write <stem>.svg / <stem>.pdf beside themselves or
+# into $SCD_PAPER/figures; none of the rendered files are shipped.
+figures/*.svg
+figures/*.pdf
+figures/*.png
+# verify/derive_constants.py writes this (one record per paper constant).
+verify/constants.json
+# Lean build products (rebuttal/lean/project): `lake exe cache get` + `lake build`.
+.lake/
+# W&B offline run staging, when a run is launched from inside the tree.
+wandb/
+# Run roots, if a user points SCD_RUNS / SCD_WORK / SCD_REB_* inside the tree
+# instead of outside it (the defaults are outside).
+runs/
+work/
+rebuttal_out/
+rebuttal_train/
+rebuttal_results/
+
+# --- editor / OS noise ------------------------------------------------------
+.DS_Store
+*.swp

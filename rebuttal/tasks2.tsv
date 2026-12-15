@@ -1,0 +1,3 @@
+pool3_calib_fold	0	$SCD_RUNS/calib_fold/calib10_seed0,$SCD_RUNS/calib_fold/calib10_seed1,$SCD_RUNS/calib_fold/calib10_seed2	1	
+pool3_calib_Eq19	0	$SCD_RUNS/calib_fold/calib10_seed0,$SCD_RUNS/calib_fold/calib10_seed1,$SCD_RUNS/calib_fold/calib10_seed2	1	--offset_calib --calib_folds_json $SCD_REPO/rebuttal/results/calib_folds_wandb.json
+pool3_base	0	$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed0,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed1,$SCD_RUNS/beyondw_full/distilled_plus_wkdf_seed2	1	

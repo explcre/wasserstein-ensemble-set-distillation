@@ -1,0 +1,48 @@
+# §6gz-combined PARENT 1 -- WKD-F's feature objective ALONE, inside OUR shim, at RN32x4 -> RN8x4.
+#
+# WHY THIS FILE EXISTS. `design/combined_wkdf_shape.md` pre-registers a THREE-WAY comparison -- WKD-F alone vs
+# centred-SW shape alone vs the two combined -- and a three-way comparison is only honest if all three arms run
+# through the SAME codepath, seed, schedule and logging. The EXTERNAL anchor stays their repo (ARM=wkdf in
+# `image_kd/slurm_imgkd_cifar100.sh` runs `repos/WKD/tools/train.py` on THEIR untouched config, 76.77+-0.26);
+# this file is the IN-SHIM parent that `res32x4_res8x4_wkdfshape.yaml` reduces to EXACTLY when SHAPE_WEIGHT = 0.
+#
+# The pair is RN32x4 -> RN8x4 because that is the ONLY CIFAR-100 pair where WKD-F publishes a number
+# (design/image_kd_benchmark.md 1; their `configs/cifar100/wkd_f/res32x4_res8x4.yaml`). Their own hyper-params
+# are copied from that file: CE_WEIGHT 1.0, no logit term, WKD_FEAT_WEIGHT 0.08, MEAN_COV_RATIO 4.0, EPS 1e-5,
+# HINT_LAYER -1, SPATIAL_GRID 1. Two deliberate deviations, both documented and both applied IDENTICALLY to all
+# three arms so they cannot bias the comparison:
+#   * PROJECTOR "none" instead of their "conv1x1": at this pair student and teacher last-stage maps are BOTH
+#     (256, 8, 8), so the adapter is not needed to align channels and adding one would give every arm extra
+#     trainable parameters that the cloud legs do not need.
+#   * their `WKD.forward_train` cosine-decays the feature weight after epoch 150 and calls `student.eval()`;
+#     our shim does neither. That is why the published 76.77 is quoted from THEIR run, never from this arm.
+EXPERIMENT:
+  NAME: ""
+  TAG: "combined-wkdf,res32x4,res8x4"
+  PROJECT: "cifar100_imgkd"
+DISTILLER:
+  TYPE: "VISREG"
+  TEACHER: "resnet32x4"
+  STUDENT: "resnet8x4"
+SOLVER:
+  BATCH_SIZE: 64
+  EPOCHS: 240
+  LR: 0.05
+  LR_DECAY_STAGES: [150, 180, 210]
+  LR_DECAY_RATE: 0.1
+  WEIGHT_DECAY: 0.0005
+  MOMENTUM: 0.9
+  TYPE: "SGD"
+VISREG:
+  LOSS:
+    CE_WEIGHT: 1.0      # WKD-F's own base: plain CE, no KL logit term (their WKD_LOGIT_WEIGHT is 0.0 here)
+    KD_WEIGHT: 0.0
+  SHAPE_WEIGHT: 0.0
+  ENERGY_WEIGHT: 0.0
+  VAR_WEIGHT: 0.0
+  WKDF_WEIGHT: 0.08     # their cfg.WKD.LOSS.WKD_FEAT_WEIGHT
+  WKDF_RATIO: 4.0       # their cfg.WKD.MEAN_COV_RATIO for CIFAR-100
+  PROJECTOR: "none"
+LOG:
+  PREFIX: "$SCD_DATA/imgkd/output"
+  WANDB: True

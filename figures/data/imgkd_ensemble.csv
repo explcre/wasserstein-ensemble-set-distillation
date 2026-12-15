@@ -1,0 +1,10 @@
+arm,k,seed,epoch,n_models,top1,top5,checkpoint,complete,n_test
+single,1,-1,240,1,75.91999769210815,94.2799985408783,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed0EXPERIMENT.SEED:0,EXPERIMENT.NAME:wkdf_official_seed0,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,-1,240,1,76.16999745368958,94.47000026702881,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed1EXPERIMENT.SEED:1,EXPERIMENT.NAME:wkdf_official_seed1,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,-1,240,1,76.20999813079834,94.2900002002716,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed2EXPERIMENT.SEED:2,EXPERIMENT.NAME:wkdf_official_seed2,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,-1,240,1,76.16999745368958,94.2799985408783,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed3EXPERIMENT.SEED:3,EXPERIMENT.NAME:wkdf_official_seed3,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,-1,240,1,75.84999799728394,94.42999958992004,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed4EXPERIMENT.SEED:4,EXPERIMENT.NAME:wkdf_official_seed4,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+single,1,-1,240,1,76.0200023651123,94.2799985408783,"$SCD_RUNS/imgkd_official/cifar100_baselines/wkdf_official_seed5EXPERIMENT.SEED:5,EXPERIMENT.NAME:wkdf_official_seed5,LOG.PREFIX:$SCD_RUNS/imgkd_official,LOG.WANDB:False,DATASET.NUM_WORKERS:4/student_latest",True,10000
+prediction_pool,6,-1,-1,6,78.47999930381775,95.32999992370605,mean softmax,True,10000
+weight_soup,6,-1,-1,6,1.0499999858438969,4.899999871850014,mean of state_dicts,True,10000
+teacher,0,-1,-1,1,79.42000031471252,94.56999897956848,$SCD_REPO/repos/mdistiller/download_ckpts/cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth,True,10000

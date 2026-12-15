@@ -1,0 +1,21 @@
+# ON-PATH ENSEMBLE K-CURVE, paired per perturbation (n=70) against the K=1 member,
+# all arms emitted through m7's own path at the SAME seed-derived eval control block (seed 0),
+# so pool size is the only thing that varies. Replaces the K-curve withdrawn by B200_RUN_LOG §6n C10.
+# SOURCE (raw, this box): $SCD_RUNS/kcurve/K{1,2,3,5,8,10,14}/celleval/{agg_,}results.csv
+#                         $SCD_RUNS/ens_s5snap|ens_s10snap|ens_bary|ens_dupctl/celleval/results.csv
+# Members are dps (distilled_plus_wkdf) seeds 0-13 in order: beyondw_full 0-4, dps_more 5-9, dps_more2 10-13.
+# 95% CI uses t(df=69); "wins" = perturbations with a positive paired difference.
+# Generated 2026-07-29 by raw-file mining; K=2/3/8/14 and the snapshot/barycenter pairings are
+# NOT in paper/main.tex as of commit 122ed2b.
+arm,members,run_dir,pearson_delta,paired_delta_vs_K1,se,t,ci_lo,ci_hi,wins,n_perts
+K=1 single member (seed 0),1,kcurve/K1,0.884682,0.0000,0.0000,,,,0,70
+K=2,2,kcurve/K2,0.896268,0.0116,0.0009,13.1,0.0098,0.0133,68,70
+K=3,3,kcurve/K3,0.899354,0.0147,0.0012,12.7,0.0124,0.0170,68,70
+K=5,5,kcurve/K5,0.902549,0.0179,0.0013,13.6,0.0152,0.0205,70,70
+K=8,8,kcurve/K8,0.905532,0.0208,0.0015,14.3,0.0179,0.0238,69,70
+K=10,10,kcurve/K10,0.904635,0.0200,0.0015,13.3,0.0170,0.0229,69,70
+K=14,14,kcurve/K14,0.905165,0.0205,0.0015,13.7,0.0175,0.0235,69,70
+K=5 runs + snapshots,10,ens_s5snap,0.905358,0.0207,0.0015,14.1,0.0177,0.0236,70,70
+K=10 runs + snapshots,20,ens_s10snap,0.906681,0.0220,0.0016,14.2,0.0189,0.0251,70,70
+K=5 W2 barycenter,5,ens_bary,0.902517,0.0178,0.0013,13.6,0.0152,0.0205,70,70
+matched-cell-count control (1 ckpt x5 cells),1,ens_dupctl,0.884682,0.0000,0.0000,,,,0,70
