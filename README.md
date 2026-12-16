@@ -202,6 +202,8 @@ The 中文 button in the header switches the whole page to Chinese and back (点
 
 Two figures spell out what a point in those scatter plots is: *A prediction is a matrix* shows the cell-by-gene table a student emits and the single mean row the score reads, and *Two axes out of 2,000* traces one cell from its row of 2,000 numbers to a point, then draws the same 140 cells along genes 1 and 2 and along genes 7 and 12. Every scatter axis on the page is labelled with the gene it stands for. [docs/check_viz.py](docs/check_viz.py) compares an edited copy of the page against the published one: no element id or number may disappear, an existing translation may change only when it is named on the command line, and both language versions must render without a console error.
 
+Three further figures answer *what does 2,000 dimensions look like* and *why do the proofs work*. **Two axes out of 2,000** turns one cell's row of numbers into a point; **three genes at once** then draws the same cells as a rotating 3D cloud whose shadow on the gene 1 / gene 2 floor is the flat scatter you see elsewhere — the shadow of the cloud's mean is the mean of the shadow, which is why a score that reads only the mean does not depend on which pair of axes is drawn. In the theory section, **slide the whole curve** plots the cost identity of Proposition 3 as a parabola whose minimum sits exactly where the candidate's mean meets the students' average mean, and **one right angle, three proofs** draws the ambiguity identity `(1/K) Σ ‖u_k‖² = ‖ū‖² + (1/K) Σ ‖u_k − ū‖²` as a right triangle whose second leg shrinks with the pool size, the same decomposition Propositions 2 and 5 use.
+
 
 ## Camera-ready additions
 

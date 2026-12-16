@@ -48,6 +48,19 @@ with sync_playwright() as p:
     ok("2b html lang", page.evaluate("document.documentElement.lang") == "zh-CN",
        "lang=%s" % page.evaluate("document.documentElement.lang"))
 
+    # A figure that repaints on every animation frame cannot be translated by the page's observer
+    # (it would walk the whole DOM 60 times a second), so it carries data-self-zh and translates its
+    # own labels on the zhchange event. Prove that path really runs: its text must be Chinese too.
+    selves = page.evaluate("()=>[...document.querySelectorAll('[data-self-zh]')].map(e=>e.id)")
+    for sid in selves:
+        page.evaluate("id=>document.getElementById(id).scrollIntoView()", sid)
+        page.wait_for_timeout(1400)
+        txt = page.evaluate("id=>[...document.getElementById(id).querySelectorAll('text')]"
+                            ".map(t=>t.textContent).join(' ')", sid)
+        latin = [w for w in txt.split() if re.match(r"^[A-Za-z]{3,}$", w)]
+        ok("2c self-translating #%s" % sid, bool(CJK.findall(txt)) and not latin,
+           "CJK %d, untranslated words %s" % (len(CJK.findall(txt)), latin[:4] or "none"))
+
     btn.click(); page.wait_for_timeout(600)
     en1 = page.evaluate("document.body.innerText")
     same = en1 == en0
@@ -65,7 +78,10 @@ with sync_playwright() as p:
     # Multiset, not set: a figure that appears three times in English and twice in Chinese means one
     # translation silently dropped it, and a set difference would call that clean.
     from collections import Counter
-    ce, cz = Counter(NUM.findall(en0)), Counter(NUM.findall(zh))
+    # "2D"/"3D" are words, not measurements: Chinese renders them 二维 / 三维, so drop them from
+    # the English side before counting rather than demanding a digit the translation should not have.
+    DIM = re.compile(r"\b[23]D\b")
+    ce, cz = Counter(NUM.findall(DIM.sub("", en0))), Counter(NUM.findall(zh))
     miss = sorted((ce - cz).items())
     ok("4 numbers kept", not miss, "fewer occurrences in Chinese: %s" % (miss[:8] or "none"))
 
