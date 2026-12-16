@@ -3,7 +3,7 @@
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027-164B75)](#citation)
 [![License MIT](https://img.shields.io/badge/License-MIT-237A57)](LICENSE)
 [![Python 3.10 for training and 3.11 for scoring](https://img.shields.io/badge/Python-3.10%20train%20%7C%203.11%20score-3776AB)](ENVIRONMENT.md)
-[![Paper + appendix](https://img.shields.io/badge/Paper%20%2B%20appendix-PDF-B54038)](docs/paper_with_appendix.pdf)
+[![Paper + appendix on arXiv](https://img.shields.io/badge/Paper%20%2B%20appendix-arXiv%3A2612.24351-B31B1B)](https://arxiv.org/pdf/2612.24351)
 [![Interactive explainer](https://img.shields.io/badge/Interactive-explainer-006E66)](https://explcre.github.io/wasserstein-ensemble-set-distillation/)
 
 ## In one minute
@@ -191,7 +191,7 @@ bash runners/regen_teacher_sim.sh
 | [Results](results/), [figure data](figures/data/) and [plotting scripts](figures/) | Aggregated outputs and the code that draws the figures |
 | [Verification](verify/) and [code map](CODEMAP.md) | Checks against saved results and a file-by-file guide to the experiments |
 
-Read [the extended version: the main text followed by the appendix, with all proofs and the full experimental detail](docs/paper_with_appendix.pdf). The appendix alone is at [docs/appendix.pdf](docs/appendix.pdf).
+Read [the extended version: the main text followed by the appendix, with all proofs and the full experimental detail](https://arxiv.org/pdf/2612.24351) on arXiv (arXiv:2612.24351). The same extended version is bundled here as [docs/paper_with_appendix.pdf](docs/paper_with_appendix.pdf), and the appendix alone as [docs/appendix.pdf](docs/appendix.pdf).
 
 ## Interactive explainer
 
@@ -261,6 +261,9 @@ pinned commits](THIRD_PARTY.md) for details.
   title = {From Wasserstein Distances to Wasserstein Barycenters: Prediction-Space Ensembling in Set-Valued Knowledge Distillation},
   author = {Xu, Pengcheng and Zhang, Wenbo and Zhang, Jing},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year = {2027}
+  year = {2027},
+  eprint = {2612.24351},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG}
 }
 ```
